@@ -35,7 +35,7 @@
     <a href="#tldr"><span>02</span><b data-i18n="nbNavTldr">TL;DR</b></a>
     <a href="#everyday"><span>03</span><b data-i18n="nbNavEveryday">Everyday profile</b></a>
     <a href="#gunz-profile"><span>04</span><b data-i18n="nbNavGunz">GunZ-specific profile</b></a>
-    <a href="#controls"><span>05</span><b data-i18n="nbNavControls">What RT D and RT A mean</b></a>
+    <a href="#controls"><span>05</span><b data-i18n="nbNavControls">What RT A and RT D mean</b></a>
     <a href="#method"><span>06</span><b data-i18n="nbNavFinding">How I reached my current method</b></a>
     <a href="#screenshots"><span>07</span><b data-i18n="nbNavScreens">Wootility records</b></a>
     <a href="#history"><span>08</span><b data-i18n="nbNavHistory">What I kept from earlier testing</b></a>
@@ -148,26 +148,26 @@
             <h3 class="note-heading">Why I keep a separate GunZ profile</h3>
             <ul class="note-list">
               <li><strong>I can test movement without losing the profile I trust for everything else.</strong><ul><li>I duplicate a working profile before changing actuation, RT A, or RT D.</li><li>If a test gets worse, I can return to the saved version instead of guessing my way back.</li></ul></li>
-              <li><strong>The separate profile gives the experiment a clear purpose.</strong><ul><li>I use it for cleaner, more intentional movement in GunZ.</li><li>I keep the same in-game setup I already used, including my keys, sensitivity, resolution, FOV, camera distance, crosshair, and client.</li><li>I build the keyboard base with actuation, RT D, and RT A only. I do not add SOCD, DKS, Mod Tap, analog movement, or another Hall Effect feature while I am judging those three settings.</li></ul></li>
+              <li><strong>The separate profile gives the experiment a clear purpose.</strong><ul><li>I use it for cleaner, more intentional movement in GunZ.</li><li>I keep the same in-game setup I already used, including my keys, sensitivity, resolution, FOV, camera distance, crosshair, and client.</li><li>I build the keyboard base with actuation, RT A, and RT D only. I do not add SOCD, DKS, Mod Tap, analog movement, or another Hall Effect feature while I am judging those three settings.</li></ul></li>
               <li><strong>It is still a personal choice, not a Rapid Trigger requirement.</strong><ul><li>The public guide explains the method without asking anyone to copy my numbers.</li><li>The notebook shows only the current Wootility checkpoint so the earlier profile screenshots are not mistaken for the active result.</li></ul></li>
             </ul>
           </article>
         </section>
 
-        <section class="notebook-entry tracked-section" id="controls" data-page="05" data-title="What RT D and RT A mean">
-          <header class="entry-head"><span class="entry-no">05</span><div><h2 data-i18n="nbControlsTitle">What RT D and RT A change in my GunZ movement</h2><span class="entry-date" data-i18n="nbControlsDate">GunZ symptom first · technical behavior second</span></div></header>
+        <section class="notebook-entry tracked-section" id="controls" data-page="05" data-title="What RT A and RT D mean">
+          <header class="entry-head"><span class="entry-no">05</span><div><h2 data-i18n="nbControlsTitle">What RT A and RT D change in my GunZ movement</h2><span class="entry-date" data-i18n="nbControlsDate">GunZ symptom first · technical behavior second</span></div></header>
           <article class="note-sheet">
-            <h3 class="note-heading">When my late-dash return does not clear</h3>
-            <ul class="note-list">
-              <li><strong>What I notice in GunZ:</strong> the opening dash is normal, but the return dash is repeatedly not silent.<ul><li>I treat the return as its own two-tap input.</li><li>I wait for the same problem to repeat before changing a value.</li></ul></li>
-              <li><strong>Why I check <button class="term-link term-d" type="button" data-term="rtd">RT D · Deactivate</button>:</strong> it controls how much I lift before the keyboard releases the first tap.<ul><li>If RT D is too high, the first tap can remain held longer than my movement rhythm expects.</li><li>If RT D is too low, a small pressure change can release a direction before I intend it.</li></ul></li>
-            </ul>
             <h3 class="note-heading">When the next dash breaks my shot rhythm</h3>
             <ul class="note-list">
               <li><strong>What I notice in GunZ:</strong> release is clean, but the next dash no longer lines up with the firing moment I expect during slash shot.<ul><li>The character is not moving at a slower base speed.</li><li>The later tap is arriving too late in my movement-and-aim sequence.</li></ul></li>
               <li><strong>Why I check <button class="term-link term-a" type="button" data-term="rta">RT A · Activate</button>:</strong> it controls how much I press again before the keyboard recognizes the next tap.<ul><li>If RT A is too high, the next tap can arrive late or fail before my key travel changes direction again.</li><li>If RT A is too low, a small bounce or unfinished motion can create an early repeat.</li></ul></li>
             </ul>
             <p class="callout amber"><strong>The part I had to correct:</strong> RT A does not directly set GunZ speed. It sets how far I must re-press the key. My finger motion determines how much real time passes before the keyboard recognizes the next tap.</p>
+            <h3 class="note-heading">When my late-dash return does not clear</h3>
+            <ul class="note-list">
+              <li><strong>What I notice in GunZ:</strong> the opening dash is normal, but the return dash is repeatedly not silent.<ul><li>I treat the return as its own two-tap input.</li><li>I wait for the same problem to repeat before changing a value.</li></ul></li>
+              <li><strong>Why I check <button class="term-link term-d" type="button" data-term="rtd">RT D · Deactivate</button>:</strong> it controls how much I lift before the keyboard releases the first tap.<ul><li>If RT D is too high, the first tap can remain held longer than my movement rhythm expects.</li><li>If RT D is too low, a small pressure change can release a direction before I intend it.</li></ul></li>
+            </ul>
           </article>
         </section>
 
@@ -187,7 +187,7 @@
                 <ul><li>The smallest value was not automatically the best value.</li><li>If the keyboard accepted an input before I intended it, I could get a dead dash, stand still, tumble, or break the movement chain.</li><li>I stopped when movement stayed clean, repeatable, and intentional.</li></ul>
               </li>
               <li><strong>I kept the keyboard tune separate from sensitivity.</strong>
-                <ul><li>I held my mouse, sensitivity, resolution, FOV, camera distance, crosshair, and client steady while testing actuation, RT D, and RT A.</li><li>I only reconsider aim after the movement itself passed in real fights, and I may not need to change sensitivity at all.</li></ul>
+                <ul><li>I held my mouse, sensitivity, resolution, FOV, camera distance, crosshair, and client steady while testing actuation, RT A, and RT D.</li><li>I only reconsider aim after the movement itself passed in real fights, and I may not need to change sensitivity at all.</li></ul>
               </li>
             </ul>
             <p class="callout"><strong>What this became:</strong> the method below follows the same order that changed my thinking, from one controlled movement to training, full-map matches, and a saved long-term checkpoint.</p>
@@ -196,7 +196,7 @@
           <article>
             <div class="method-intro">
               <div class="gunz-layer"><span class="layer-label">GunZ goal</span><h3>Keep the late dash clean while movement stays matched to my aim.</h3><p>Each dash still uses two presses. I am balancing the first press, its release, and the second press instead of minimizing every number.</p></div>
-              <div class="technical-layer"><span class="layer-label">How I kept the test clean</span><h3>I built the base with actuation, RT D, and RT A only.</h3><p>I kept the in-game setup I already used before moving from a mechanical keyboard to a Hall Effect keyboard. I set the actuation baseline first, used RT D to test the release, and used RT A to test the re-press. I left every other keyboard feature out of the baseline so each result stayed connected to one of those three settings.</p></div>
+              <div class="technical-layer"><span class="layer-label">How I kept the test clean</span><h3>I built the base with actuation, RT A, and RT D only.</h3><p>I kept the in-game setup I already used before moving from a mechanical keyboard to a Hall Effect keyboard. I set the actuation baseline first, used RT A to make consecutive movement repeat, and then used RT D to clean the late-dash release. I rechecked RT A and RT D after either value changed. I left every other keyboard feature out of the baseline so each result stayed connected to one of those three settings.</p></div>
             </div>
             <div class="method-timeline">
               <article class="method-stage" id="stage-standstill"><div><h3>Prove one selected move from standstill</h3><p class="stage-purpose">I started with the smallest question: can one familiar GunZ move happen at all with this profile?</p><div class="stage-settings"><span>Actuation <strong>1.50 mm</strong></span><span>RT A <strong>1.50 mm</strong></span><span>RT D <strong>0.55 mm</strong></span></div><div class="stage-observation"><b>What I did and what I saw</b><ul class="stage-detail-list"><li><strong>Test:</strong> I used one selected move in the training room from standstill.</li><li><strong>What stayed fixed:</strong> the move, keys, client, mouse, and game conditions.</li><li><strong>What happened:</strong> the selected move could happen by itself.</li><li><strong>What still failed:</strong> later inputs were very difficult to continue, so the profile did not yet support a movement chain.</li></ul></div><div class="stage-technical"><b>What this result meant</b><ul class="stage-detail-list"><li><strong>What I learned:</strong> the keyboard could produce the required input states for one selected move.</li><li><strong>What this did not prove:</strong> that I could release and re-press quickly enough for consecutive movement or a fight.</li><li><strong>What I tested next:</strong> I kept actuation and RT D fixed, then reduced RT A to test repeated movement.</li></ul></div></div></article>
