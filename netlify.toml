@@ -7,7 +7,7 @@
 [[headers]]
   for = "/*"
   [headers.values]
-    Content-Security-Policy = "default-src 'self'; img-src 'self' data:; script-src 'self' 'sha256-XjuVB82IDC04ule3MRGNDFYhHS7zik8lGOyb2QM5SNU=' 'sha256-TEjCe2K08UKZ0f83CyoK8KoGwNCJDySKU5olXmpeAF8='; style-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'; upgrade-insecure-requests"
+    Content-Security-Policy = "default-src 'self'; img-src 'self' data:; script-src 'self' 'sha256-XjuVB82IDC04ule3MRGNDFYhHS7zik8lGOyb2QM5SNU=' 'sha256-ZMM2Bdc4jrqh1Xi7bzT1kujC3ZwmOmafLDBfyiGOJvI='; style-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'; upgrade-insecure-requests"
     Strict-Transport-Security = "max-age=31536000; includeSubDomains"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"

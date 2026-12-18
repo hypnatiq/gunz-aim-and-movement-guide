@@ -25,7 +25,7 @@ Open a GitHub issue only for concerns that can be described without posting priv
   `rel="noopener"`.
 - Insert translated labels as text. Keep navigation targets tied to known page elements.
 - Verify both tester script hashes in the hosting policy before release.
-- Save only theme and language preferences. Keep practice scores in page memory.
+- Save only theme and language preferences.
 - Range-check every numeric Cycle Tester value before calculation or display.
 - Verify the deployed security headers and real 404 response after each Netlify update.
 - Report actual coverage. A passing static check is not a penetration test,

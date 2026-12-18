@@ -31,6 +31,7 @@
   const bannerLink = banner.querySelector('a');
   const backToTop = byId('backToTop');
   const returnButton = byId('returnToReading');
+  const bookmarks = [];
   const progress = byId('progressFill');
   const originals = new Map([...doc.querySelectorAll('[data-i18n]')].map(node => [node, node.textContent]));
   let words = {};
@@ -69,6 +70,7 @@
     queuePageUpdate();
   }
   select.addEventListener('change', () => {
+    closePanel();
     setLanguage(select.value);
     preference('gil-language', select.value);
   });
@@ -94,9 +96,6 @@
     const link = event.target.closest('a');
     if (!link || !narrow.matches) return;
     setMenu(false);
-    const target = byId(link.hash.slice(1));
-    target.tabIndex = -1;
-    target.focus({ preventScroll: true });
   });
   doc.addEventListener('focusin', event => {
     if (narrow.matches && !nav.contains(event.target) && event.target !== menuButton) setMenu(false);
@@ -121,8 +120,8 @@
     byId('bannerPage').textContent = page;
     byId('bannerTitle').textContent = navLinks[index].querySelector('b').textContent;
     banner.lang = byId('pageIndicator').lang = select.value;
-    bannerLink.hash = selected.id;
-    const visible = scrollY > Math.max(160, innerHeight * 0.35);
+    bannerLink.setAttribute('href', '#' + selected.id);
+    const visible = depth > 0 || scrollY > Math.max(160, innerHeight * 0.35);
     show(banner, visible);
     doc.body.classList.toggle('section-banner-visible', visible);
     doc.body.classList.toggle('scroll-blur-active', scrollY > 24);
@@ -169,7 +168,6 @@
   const panelLink = byId('termPanelLink');
   const close = byId('termPanelClose');
   let trigger;
-  let reading;
   function closePanel(restore = false) {
     if (!trigger) return;
     const button = trigger;
@@ -185,34 +183,110 @@
   entries.forEach(entry => entry.addEventListener('toggle', () => {
     if (entry.open) openOnly(entry);
   }));
-  doc.querySelectorAll('button[data-term]').forEach(button => {
-    button.setAttribute('aria-controls', panel.id);
-    button.setAttribute('aria-expanded', 'false');
-    button.addEventListener('click', () => {
-      if (button === trigger) return closePanel(true);
-      closePanel();
-      trigger = button;
-      const entry = byId('glossary-' + button.dataset.term);
+  const panelVisit = byId('termPanelVisit');
+  const panelTitle = byId('termPanelTitle');
+  const panelBody = byId('termPanelBody');
+  const panelLabel = panel.querySelector('.term-panel-label');
+  const glossaryLinkText = panelLink.textContent;
+  // The lesson text stays readable even if the optional translations fail to load.
+  const previews = {
+    "previewLabel": "Lesson preview",
+    "previewCue": "What I watch for",
+    "previewClose": "Close preview",
+    "visitPage": "Visit {lesson} →",
+    "previewAim": [
+      "Standing aim",
+      "I stand still and track one player. I use both shotguns. After each shot, I tap reload and switch guns right away. That cuts the wait between shots.",
+      "Can I stay on their chest through the swap, even when they turn?"
+    ],
+    "previewSlash": [
+      "Slash shot",
+      "I jump, dash with my sword out, slash, then switch to my gun and fire. I switch back to my sword for the next dash.",
+      "If I roll when I try to dash back, I check whether my sword was out in time."
+    ],
+    "previewDash": [
+      "Your first dash",
+      "With my sword out, I tap left twice, then right twice. I keep the sensitivity I just saved.",
+      "If I walk instead of dashing, I check whether the key released between taps."
+    ],
+    "previewLate": [
+      "Late dash",
+      "After the shot, I switch back to my sword and dash the other way just before I land.",
+      "I watch my feet. Did I change direction in the air? The second dash can be hard to hear."
+    ],
+    "previewMoving": [
+      "Aiming while moving",
+      "I bring my crosshair back and aim at the same player. This time I keep doing slash shots for about five minutes.",
+      "If I start missing, I stand still and try again. If I’m back on target, I check when the next dash starts."
+    ],
+    "previewMatch": [
+      "Clan War and TDM",
+      "My next test is to go from walking to two shots on target in a match. The other player sets the pace.",
+      "If I miss on a ramp, I’ll try the same turn on flat ground before changing a setting."
+    ],
+    "previewInitial": [
+      "Starting RT A",
+      "I subtract the actuation point from the full key travel, then take off 0.10 mm. With 3.30 mm of travel and 1.50 mm actuation, I start at 1.70 mm.",
+      "Can I double tap comfortably? I keep the longest second press I can repeat."
+    ]
+  };
+  function setVisit(link, destination) {
+    const section = destination.closest('.tracked-section');
+    const name = navLinks[sections.indexOf(section)].querySelector('b').textContent;
+    link.setAttribute('href', '#' + destination.id);
+    link.lang = select.value;
+    link.textContent = (words.visitPage || previews.visitPage).replace('{lesson}', name);
+  }
+  function openPanel(source) {
+    if (source === trigger) return closePanel(true);
+    closePanel();
+    trigger = source;
+    const { term, preview, visit } = source.dataset;
+    const heading = doc.createElement('h3');
+    panel.toggleAttribute('data-preview', !!preview);
+    panelVisit.hidden = !visit;
+    if (visit) setVisit(panelVisit, byId(visit));
+    else panelVisit.removeAttribute('href');
+    if (preview) {
+      const [title, action, cue] = words[preview] || previews[preview];
+      panel.lang = words[preview] ? select.value : 'en';
+      panelLabel.textContent = words.previewLabel || previews.previewLabel;
+      close.setAttribute('aria-label', words.previewClose || previews.previewClose);
+      panelTitle.textContent = title;
+      heading.textContent = words.previewCue || previews.previewCue;
+      const first = doc.createElement('p');
+      const last = doc.createElement('p');
+      first.textContent = action;
+      last.textContent = cue;
+      panelBody.replaceChildren(first, heading, last);
+      setVisit(panelLink, byId(source.hash.slice(1)));
+    } else {
+      const entry = byId('glossary-' + term);
       const [meaning, example] = entry.querySelectorAll('p');
-      byId('termPanelTitle').textContent = entry.querySelector('summary').textContent;
-      panel.querySelector('.term-panel-label').textContent = button.closest('#troubleshoot') && button.classList.contains('term-guide') ? 'Guide term' : 'Keyboard term';
-      const heading = doc.createElement('h3');
+      panel.lang = panelLink.lang = 'en';
+      panelLabel.textContent = source.classList.contains('term-guide') ? 'Guide term' : 'Keyboard term';
+      close.setAttribute('aria-label', 'Close definition');
+      panelTitle.textContent = entry.querySelector('summary').textContent;
       heading.textContent = 'What it means';
-      byId('termPanelBody').replaceChildren(heading, meaning.cloneNode(true), example.cloneNode(true));
-      panelLink.hash = entry.id;
-      // A short screen may have scrolled the last definition down to its link.
-      panel.scrollTop = 0;
-      panel.inert = false;
-      panel.classList.add('open');
-      button.setAttribute('aria-expanded', 'true');
-      close.focus({ preventScroll: true });
-    });
+      panelBody.replaceChildren(heading, meaning.cloneNode(true), example.cloneNode(true));
+      panelLink.textContent = glossaryLinkText;
+      panelLink.setAttribute('href', '#' + entry.id);
+    }
+    // Always start at the top, even after a longer note on a short screen.
+    panel.scrollTop = 0;
+    panel.inert = false;
+    panel.classList.add('open');
+    source.setAttribute('aria-expanded', 'true');
+    close.focus({ preventScroll: true });
+  }
+  // The links retain their real destinations for a new tab or a page without scripts.
+  const triggers = 'button[data-term], a[data-preview]';
+  doc.querySelectorAll(triggers).forEach(source => {
+    source.setAttribute('aria-controls', panel.id);
+    source.setAttribute('aria-haspopup', 'dialog');
+    source.setAttribute('aria-expanded', 'false');
   });
   close.addEventListener('click', () => closePanel(true));
-  doc.addEventListener('click', event => {
-    if (!panel.contains(event.target) && !event.target.closest('[data-term]')) closePanel();
-    if (!nav.contains(event.target) && event.target !== menuButton && narrow.matches) setMenu(false);
-  });
   doc.addEventListener('keydown', event => {
     if (event.key !== 'Escape') return;
     closePanel(true);
@@ -221,31 +295,90 @@
       menuButton.focus();
     }
   });
-  function revealEntry(entry) {
-    if (!entries.includes(entry)) return;
-    openOnly(entry);
-    entry.querySelector('summary').focus({ preventScroll: true });
-    entry.scrollIntoView({ block: 'start' });
+
+  function arrive(target) {
+    if (entries.includes(target)) {
+      openOnly(target);
+      target.querySelector('summary').focus({ preventScroll: true });
+    } else {
+      const heading = target.querySelector('h1,h2,h3') || target;
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+    }
+    target.scrollIntoView({ block: 'start' });
+    queuePageUpdate();
   }
-  // A return bookmark exists only for this tab and can never navigate off site.
-  panelLink.addEventListener('click', event => {
+
+  // Each jump remembers its own source, including the word behind a pop-up.
+  // Positions and elements live only in this document. The browser holds a step number.
+  let depth = 0;
+  function showReturn() {
+    show(returnButton, depth > 0);
+    if (depth) show(banner, true);
+    queuePageUpdate();
+  }
+  function visitLesson(source, target) {
+    const inline = source.closest('main');
+    const y = scrollY;
+    const offset = inline ? source.getBoundingClientRect().top : null;
+    const open = entries.find(entry => entry.open);
+    bookmarks.length = depth;
+    bookmarks.push({ source, y, offset, open, target });
+    history.scrollRestoration = 'manual';
+    history.pushState({ guideStep: ++depth }, '', '#' + target.id);
+    showReturn();
+    arrive(target);
+  }
+  function restorePlace({ source, y, offset, open }) {
+    // An expanded definition can change the position of everything below it.
+    openOnly(open);
+    const focus = nav.contains(source) && narrow.matches ? menuButton : source;
+    const top = offset === null ? y : scrollY + source.getBoundingClientRect().top - offset;
+    window.scrollTo({ top, behavior: 'instant' });
+    updatePage();
+    if (!focus.closest('[inert]')) focus.focus({ preventScroll: true });
+    if (offset !== null) {
+      const box = source.getBoundingClientRect();
+      const pinned = banner.classList.contains('show') ? banner : doc.querySelector('.site-header');
+      if (box.bottom <= pinned.getBoundingClientRect().bottom || box.top >= innerHeight) {
+        source.scrollIntoView({ block: 'center', behavior: 'instant' });
+      }
+    }
+  }
+  doc.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const source = event.target.closest(triggers);
+    if (source) {
+      event.preventDefault();
+      openPanel(source);
+      return;
+    }
+    const link = event.target.closest('a[href^="#"]');
+    const target = link && byId(link.hash.slice(1));
+    const origin = panel.contains(link) ? trigger : link;
+    if (!panel.contains(event.target) || link) closePanel();
+    if (narrow.matches && event.target !== menuButton && !nav.contains(event.target)) setMenu(false);
+    // Keep the accessibility shortcut and modified clicks native.
+    if (!target || !origin || link.classList.contains('skip-link')) return;
     event.preventDefault();
-    reading = { button: trigger, y: scrollY, hash: location.hash };
-    closePanel();
-    show(returnButton, true);
-    location.hash = panelLink.hash;
-    revealEntry(byId(panelLink.hash.slice(1)));
+    visitLesson(origin, target);
   });
   returnButton.addEventListener('click', () => {
-    if (!reading) return;
-    show(returnButton, false);
-    const { button, y, hash } = reading;
-    reading = null;
-    history.replaceState(null, '', location.pathname + location.search + hash);
-    button.focus({ preventScroll: true });
-    window.scrollTo({ top: y, behavior: 'instant' });
+    if (depth) history.back();
   });
-  const followHash = () => revealEntry(byId(location.hash.slice(1)));
+  addEventListener('popstate', event => {
+    closePanel();
+    const step = event.state?.guideStep || 0;
+    const prior = depth;
+    depth = step <= bookmarks.length ? step : 0;
+    showReturn();
+    if (depth < prior) restorePlace(bookmarks[depth]);
+    else if (depth > prior) arrive(bookmarks[depth - 1].target);
+  });
+  const followHash = () => {
+    const entry = byId(location.hash.slice(1));
+    if (entries.includes(entry) && !entry.open) arrive(entry);
+  };
   addEventListener('hashchange', followHash);
   if (preference('gil-theme') === 'light') root.dataset.theme = 'light';
   setLanguage(preference('gil-language'));

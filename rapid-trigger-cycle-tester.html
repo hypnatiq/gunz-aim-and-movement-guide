@@ -73,6 +73,19 @@
   .mode-btn.active{border-color:#45d9ff;background:#0b2b3e;color:#effbff}
   .test-scope{margin:-2px 0 14px;color:#93b2ce;font-size:13px;line-height:1.5}
   .test-scope strong{color:#dff5ff}
+  .lesson-links{
+    display:flex;align-items:center;flex-wrap:wrap;gap:4px 20px;
+    width:fit-content;max-width:100%;margin:0 0 16px;padding:6px 0;
+    border-block:1px solid var(--line2);
+  }
+  .lesson-links>span{color:var(--muted);font:800 11px/1.3 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:.12em}
+  .lesson-links a{
+    padding:7px 0;color:var(--cyan);font-size:14px;font-weight:650;line-height:1.4;
+    text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;
+    border-radius:3px;overflow-wrap:anywhere;
+  }
+  .lesson-links a:hover{color:var(--text);text-decoration-thickness:2px}
+  .lesson-links a:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
   [hidden]{display:none!important}
   .profile-btn{
     border:1px solid #486985;background:#0b1926;color:#d9eafa;
@@ -668,6 +681,8 @@ body.mechanical-profile #rtdField{display:none}
   }
   @media (max-width:760px){
     .shell{padding:22px 14px 48px}
+    .lesson-links{display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 12px;padding-block:10px}
+    .lesson-links>span{grid-column:1 / -1;margin-bottom:4px}
     .computed{grid-template-columns:1fr}
     .mode-switch{display:grid;grid-template-columns:1fr 1fr}
     .mode-switch>span,.mode-switch .mode-btn:last-child{grid-column:1 / -1}
@@ -712,28 +727,36 @@ body.mechanical-profile #rtdField{display:none}
     </div>
     <h1>Rapid Trigger Cycle Tester</h1>
   </div>
-  <p id="testerLede" class="lede">Follow one direction key through both taps of a dash. <b>Actuation</b> starts the first tap. Lift by <b>RT D</b> to release it. Once you turn the key back down, press by <b>RT A</b> to send the next tap.</p>
+  <p id="testerLede" class="lede">A dash takes two taps of one direction key. <b>Actuation</b> is how far you press from rest for the first tap. <b>RT D</b> sets how far you lift to release it. <b>RT A</b> sets how far you press down again for the second tap.</p>
 
-  <p class="test-scope"><strong>You can repeat the drills on any GunZ server.</strong> I tested the method in FreeStyle GunZ. This tool shows key travel. Check your dash in game.</p>
+  <p class="test-scope"><strong>Select Run auto demo to see both taps.</strong> This is a simulation. It shows how far the key moves in millimeters (mm). It can’t read your keyboard or confirm a dash. I tested the drills in FreeStyle GunZ. Try them on your server.</p>
+  <nav class="lesson-links" aria-label="Guide lessons">
+    <span aria-hidden="true">Guide lessons</span>
+    <a href="index.html#aim">Standing aim</a>
+    <a href="index.html#compare">Compare switches</a>
+    <a href="index.html#initial">First double tap</a>
+    <a href="index.html#rtd">RT D release</a>
+    <a href="index.html#rta">RT A re-press</a>
+    <a href="index.html#troubleshoot">Troubleshooting</a>
+  </nav>
   <div class="mode-switch" role="group" aria-label="Choose what to study">
     <span>Choose what to study</span>
-    <button class="mode-btn active" data-mode="method">GunZ practice</button>
+    <button class="mode-btn active" data-mode="method">FreeStyle GunZ</button>
     <button class="mode-btn" data-mode="steam">Steam GunZ profile</button>
     <button class="mode-btn" data-mode="transition">Cherry MX Red vs Lekker V2 L60</button>
   </div>
   <div class="profile-strip" data-profile-group="method">
-    <button class="profile-btn active" data-profile="current">Current FGunz · Training Room<small>0.60 A · 1.30 RT-A · 0.25 RT-D</small></button>
-    <button class="profile-btn" data-profile="pvp">Practice · First double tap<small>1.50 A · 1.70 RT-A · 0.55 RT-D</small></button>
-    <button class="profile-btn" data-profile="training">Practice · Release check<small>1.50 A · 1.70 RT-A · 0.45 RT-D</small></button>
+    <button class="profile-btn" data-profile="room">Training Room<small>0.60 first tap · 1.30 RT A · 0.25 RT D</small></button>
+    <button class="profile-btn active" data-profile="current">Clan War<small>0.60 first tap · 0.30 RT A · 0.20 RT D</small></button>
     <button class="profile-btn profile-custom" data-profile="custom">Try your profile<small>Enter your keyboard values</small></button>
   </div>
   <div class="profile-strip" data-profile-group="transition" hidden>
-    <button class="profile-btn" data-profile="mechanical">Ducky One 2 · Cherry MX Red<small>2.00 A · fixed reset · 4.00 bottom</small></button>
-    <button class="profile-btn" data-profile="heTransition">Wooting · Lekker V2 L60<small>2.00 A · 1.80 RT-A · .55 RT-D · 4.00 bottom</small></button>
+    <button class="profile-btn" data-profile="mechanical">Ducky One 2 · Cherry MX Red<small>2.00 first tap · fixed reset · 4.00 total</small></button>
+    <button class="profile-btn" data-profile="heTransition">Wooting · Lekker V2 L60<small>2.00 first tap · 1.80 RT A · 0.55 RT D · 4.00 total</small></button>
   </div>
   <div class="profile-strip" data-profile-group="steam" hidden>
-    <button class="profile-btn steam-placeholder" type="button" disabled aria-disabled="true">Clan War / TDM<small>-- A · -- RT-A · -- RT-D</small></button>
-    <button class="profile-btn steam-placeholder" type="button" disabled aria-disabled="true">TDM<small>-- A · -- RT-A · -- RT-D</small></button>
+    <button class="profile-btn steam-placeholder" type="button" disabled aria-disabled="true">Clan War / TDM<small>-- first tap · -- RT A · -- RT D</small></button>
+    <button class="profile-btn steam-placeholder" type="button" disabled aria-disabled="true">TDM<small>-- first tap · -- RT A · -- RT D</small></button>
   </div>
 
   <div class="tester-stage">
@@ -741,16 +764,16 @@ body.mechanical-profile #rtdField{display:none}
     <section class="card settings">
       <div class="section-title">
         <h2>Key settings</h2>
-        <span id="profileBadge" class="badge">TRAINING ROOM</span>
+        <span id="profileBadge" class="badge">CLAN WAR</span>
       </div>
 
       <div class="field">
-        <label for="switchSelect">Switch <span>sets the example travel</span></label>
+        <label for="switchSelect">Switch <span>sets total key travel</span></label>
         <select id="switchSelect">
           <option value="jade">Gateron Magnetic Jade HE v1</option>
           <option value="lekker">Wooting Lekker V2 L60</option>
           <option value="ducky">Ducky One 2 · MX Red</option>
-          <option value="other">Other / custom HE switch</option>
+          <option value="other">Other Hall Effect switch</option>
         </select>
       </div>
 
@@ -777,17 +800,17 @@ body.mechanical-profile #rtdField{display:none}
       </div>
 
       <div id="rtaField" class="field">
-        <label for="rta"><span id="rtaLabel">RT-A</span> <span id="rtaHelp">downward travel after you stop lifting and press again</span></label>
-        <input id="rta" type="number" min="0.01" max="10" step="0.01" value="1.30" placeholder="RT A in mm" aria-describedby="rtaHelp" />
+        <label for="rta"><span id="rtaLabel">RT A</span> <span id="rtaHelp">how far to press again</span></label>
+        <input id="rta" type="number" min="0.01" max="10" step="0.01" value="0.30" placeholder="RT A in mm" aria-describedby="rtaHelp" />
       </div>
 
       <div id="rtdField" class="field">
-        <label for="rtd"><span id="rtdLabel">RT-D</span> <span id="rtdHelp">upward travel before the keyboard recognizes release</span></label>
-        <input id="rtd" type="number" min="0.01" max="10" step="0.01" value="0.25" placeholder="RT D in mm" aria-describedby="rtdHelp" />
+        <label for="rtd"><span id="rtdLabel">RT D</span> <span id="rtdHelp">how far to lift to release</span></label>
+        <input id="rtd" type="number" min="0.01" max="10" step="0.01" value="0.20" placeholder="RT D in mm" aria-describedby="rtdHelp" />
       </div>
 
       <div class="field">
-        <label for="bo">Bottom out <span id="boModeLabel">auto from selected switch</span></label>
+        <label for="bo">Bottom-out depth <span id="boModeLabel">total travel in mm</span></label>
         <input id="bo" type="number" min="0.1" max="10" step="0.01" value="3.30" readonly placeholder="Bottom-out in mm" aria-describedby="boModeLabel" />
       </div>
 
@@ -800,15 +823,15 @@ body.mechanical-profile #rtdField{display:none}
         </div>
         <div class="metric">
           <small id="offPointLabel">RT D release point</small>
-          <strong id="offPoint" class="orange">3.05 mm</strong>
+          <strong id="offPoint" class="orange">3.10 mm</strong>
         </div>
         <div class="metric">
-          <small id="readyPointLabel">RT-A exact-bottom boundary</small>
-          <strong id="readyPoint" class="cyan">2.00 mm</strong>
+          <small id="readyPointLabel">Deepest start after release</small>
+          <strong id="readyPoint" class="cyan">3.00 mm</strong>
         </div>
         <div class="metric">
-          <small id="zoneWidthLabel">Standard RT-A ready area</small>
-          <strong id="zoneWidth" class="green">1.40 mm</strong>
+          <small id="zoneWidthLabel">Width of the repeat range</small>
+          <strong id="zoneWidth" class="green">2.40 mm</strong>
         </div>
       </div>
 
@@ -830,7 +853,7 @@ body.mechanical-profile #rtdField{display:none}
       <div class="visual-head">
         <div>
           <div class="eyebrow">Live travel</div>
-          <h2 id="visualTitle">Current FGunz · Training Room</h2>
+          <h2 id="visualTitle">FreeStyle GunZ · Clan War</h2>
         </div>
         <div class="live-readout">
           <strong id="currentMmBig">0.00 mm</strong>
@@ -843,7 +866,7 @@ body.mechanical-profile #rtdField{display:none}
           <div class="switch-stage-header">
             <div>
               <div class="eyebrow" style="font-size:11px">Switch movement</div>
-              <div class="mini">Watch the stem move inside the housing.</div>
+              <div class="mini">Watch the key move up and down.</div>
             </div>
             <span id="skinLabel" class="skin-chip">Gateron Jade HE</span>
           </div>
@@ -868,7 +891,7 @@ body.mechanical-profile #rtdField{display:none}
           </div>
 
           <div class="switch-caption">
-            <div class="title">CURRENT SWITCH DEPTH</div>
+            <div class="title">KEY DEPTH FROM THE TOP</div>
             <div id="switchDepth" class="value">0.00 / 3.30 mm</div>
           </div>
 
@@ -878,30 +901,30 @@ body.mechanical-profile #rtdField{display:none}
               <div id="miniAct" class="v">0.60 mm</div>
             </div>
             <div class="mini-readout">
-              <div class="k">Bottom out</div>
+              <div class="k">Bottom-out depth</div>
               <div id="miniBo" class="v">3.30 mm</div>
             </div>
             <div class="mini-readout">
               <div id="miniOffLabel" class="k">Release point</div>
-              <div id="miniOff" class="v">3.05 mm</div>
+              <div id="miniOff" class="v">3.10 mm</div>
             </div>
             <div class="mini-readout">
-              <div id="miniReadyLabel" class="k">RT-A boundary</div>
-              <div id="miniReady" class="v">2.00 mm</div>
+              <div id="miniReadyLabel" class="k">Deepest start after release</div>
+              <div id="miniReady" class="v">3.00 mm</div>
             </div>
           </div>
           <div class="travel-sidecar switch-controls">
             <div class="travel-footer">
-              <div class="mini-readout"><div id="releasePreviewLabel" class="k">Release distance</div><div id="releasePreview" class="v">0.00 / 0.25 mm</div></div>
+              <div class="mini-readout"><div id="releasePreviewLabel" class="k">Release distance</div><div id="releasePreview" class="v">0.00 / 0.20 mm</div></div>
               <div class="mini-readout"><div class="k">Key-travel status</div><div id="nextOnPreview" class="v">Waiting after release</div></div>
             </div>
             <div class="controls">
-              <button id="stepUp" class="ctrl">↑ Release 0.05</button>
-              <button id="stepDown" class="ctrl">↓ Press 0.05</button>
+              <button id="stepUp" class="ctrl">↑ Lift 0.05 mm</button>
+              <button id="stepDown" class="ctrl">↓ Press 0.05 mm</button>
               <button id="reset" class="ctrl">Reset cycle</button>
               <button id="auto" class="ctrl primary">Run auto demo</button>
             </div>
-            <div class="note" id="trackHelp">Drag the handle to any depth. Use the arrow keys for 0.05 mm steps. Home releases the key. End presses it to the bottom.</div>
+            <div class="note" id="trackHelp">Drag the slider or focus it with Tab. Up lifts the key by 0.05 mm. Down presses it by 0.05 mm. Home takes it to the top and End to the bottom.</div>
           </div>
         </div>
 
@@ -917,8 +940,8 @@ body.mechanical-profile #rtdField{display:none}
               <div id="handle" class="handle"></div>
 
               <div id="mAct" class="marker right act">First tap recognized · 0.60</div>
-              <div id="mReady" class="marker right ready">RT-A boundary · 2.00</div>
-              <div id="mOff" class="marker right off">Release · 3.05</div>
+              <div id="mReady" class="marker right ready">RT A limit · 3.00</div>
+              <div id="mOff" class="marker right off">Release · 3.10</div>
               <div id="mRev" class="marker right rev" hidden>Press-down start · 0.00</div>
               <div id="mBottom" class="marker right bottom">Bottom · 3.30</div>
 
@@ -940,19 +963,19 @@ body.mechanical-profile #rtdField{display:none}
 
             <div id="stateBox" class="state-box" data-state="idle">
               <div class="state-top"><span class="lamp"></span><span id="stateTitle" class="state-title">Waiting for actuation</span></div>
-              <div id="stateDetail" class="state-detail">Press past the actuation point for the keyboard to recognize the first tap.</div>
+              <div id="stateDetail" class="state-detail">Press to the actuation point for the first tap.</div>
             </div>
 
             <div class="state-box">
-              <div class="rowline"><span>Current</span><span id="currentVal">0.00 mm</span></div>
-              <div class="rowline"><span>Deepest active point</span><span id="deepestVal">Not set</span></div>
-              <div class="rowline"><span id="releaseValLabel">Release distance</span><span id="releaseVal">0.00 / 0.25 mm</span></div>
+              <div class="rowline"><span>Key depth</span><span id="currentVal">0.00 mm</span></div>
+              <div class="rowline"><span>Deepest press</span><span id="deepestVal">Not set</span></div>
+              <div class="rowline"><span id="releaseValLabel">Release distance</span><span id="releaseVal">0.00 / 0.20 mm</span></div>
               <div class="progress red"><div id="releaseProgress"></div></div>
             </div>
 
             <div class="state-box">
-              <div class="rowline"><span>Press-down started at</span><span id="reversalVal">Not set</span></div>
-              <div class="rowline"><span>Re-entry mode</span><span id="reentryMode">Fixed actuation</span></div>
+              <div class="rowline"><span>Next press began at</span><span id="reversalVal">Not set</span></div>
+              <div class="rowline"><span>Next tap uses</span><span id="reentryMode">Fixed actuation</span></div>
               <div class="rowline"><span>Second-tap target</span><span id="nextOnTarget">Waiting</span></div>
               <div class="progress orange"><div id="downProgress"></div></div>
             </div>
@@ -973,9 +996,9 @@ body.mechanical-profile #rtdField{display:none}
           <section class="event-history-panel">
             <div class="event-history-head">
               <div>
-                <div class="eyebrow">What happened during this key cycle</div>
-                <h2>Follow each input as the keyboard recognizes it.</h2>
-                <p>Select any checkpoint in any order, use the step buttons, or run the automatic demo. Every update explains what changed, why the keyboard changed state, and what to watch in the diagram.</p>
+                <div class="eyebrow">Tap history</div>
+                <h2>When does the keyboard register each tap?</h2>
+                <p>Select a numbered step to see that moment on the slider. Each selection replaces the history below. To see the whole sequence, select Run auto demo.</p>
               </div>
               <span class="event-order">Newest update first</span>
             </div>
@@ -998,7 +1021,7 @@ body.mechanical-profile #rtdField{display:none}
     <div class="steam-coming-soon-inner">
       <div class="steam-warning-icon" aria-hidden="true">⚠</div>
       <strong>Coming Soon!</strong>
-      <p>I haven’t tested a Steam GunZ profile yet. You can still try your values under GunZ practice.</p>
+      <p>I haven’t tested a Steam GunZ profile yet. You can still try your values under FreeStyle GunZ.</p>
     </div>
   </div>
   </div>
@@ -1008,22 +1031,16 @@ body.mechanical-profile #rtdField{display:none}
 (() => {
   const profiles = {
     current:{
-      title:"Current FGunz · Training Room",
+      title:"FreeStyle GunZ · Clan War",
+      badge:"CLAN WAR",
+      switch:"jade",
+      act:0.60, rtd:0.20, rta:0.30
+    },
+    room:{
+      title:"FreeStyle GunZ · Training Room",
       badge:"TRAINING ROOM",
       switch:"jade",
       act:0.60, rtd:0.25, rta:1.30
-    },
-    pvp:{
-      title:"Practice · First double tap",
-      badge:"FIRST TEST",
-      switch:"jade",
-      act:1.50, rtd:0.55, rta:1.70
-    },
-    training:{
-      title:"Release check · change RT D only",
-      badge:"RELEASE CHECK",
-      switch:"jade",
-      act:1.50, rtd:0.45, rta:1.70
     },
     mechanical:{
       title:"Ducky One 2 · Cherry MX Red mechanical travel",
@@ -1060,10 +1077,10 @@ body.mechanical-profile #rtdField{display:none}
       skinLabel:"Cherry MX Red · mechanical"
     },
     other:{
-      name:"Other / custom HE switch",
+      name:"Other Hall Effect switch",
       bottomOut:null,
 
-      skinLabel:"Custom HE switch"
+      skinLabel:"Custom Hall Effect switch"
     }
   };
 
@@ -1153,7 +1170,7 @@ body.mechanical-profile #rtdField{display:none}
   function validConfig(c) {
     const errors = new Map();
     const check = (field, value, label) => {
-      if (!Number.isFinite(value)) errors.set(field, "Enter " + label + ".");
+      if (!Number.isFinite(value)) errors.set(field, "Enter " + label + " in mm.");
       else if (value < Number(field.min) || value > Number(field.max) || value !== depth(value)) {
         errors.set(field, "Use " + field.min + " to " + field.max + " mm in 0.01 mm steps for " + label + ".");
       }
@@ -1165,10 +1182,10 @@ body.mechanical-profile #rtdField{display:none}
       check(els.rtd, c.rtd, "RT D");
       if (!errors.has(els.bo) && !errors.has(els.act)) {
         const remaining = depth(c.bo - c.act);
-        if (remaining <= 0) errors.set(els.act, "Set actuation before bottom-out to leave room for Rapid Trigger.");
+        if (remaining <= 0) errors.set(els.act, "Set actuation to less than the total key travel.");
         else {
-          if (c.rta > remaining) errors.set(els.rta, "RT A exceeds the " + fmt(remaining) + " mm available after actuation. Even a reversal at actuation would run out of travel.");
-          if (c.rtd > remaining) errors.set(els.rtd, "RT D exceeds the " + fmt(remaining) + " mm available after actuation. The key would rise above actuation before completing RT D.");
+          if (c.rta > remaining) errors.set(els.rta, "Set RT A to " + fmt(remaining) + " mm or less. That’s all the travel left below the actuation point.");
+          if (c.rtd > remaining) errors.set(els.rtd, "Set RT D to " + fmt(remaining) + " mm or less. A longer lift takes the key above actuation and ends Rapid Trigger.");
         }
       }
     }
@@ -1200,60 +1217,67 @@ body.mechanical-profile #rtdField{display:none}
     const {analysisTitle, analysisSummary, profilePros, profileCons, profilePath} = els;
     if (c.mechanical) {
       analysisTitle.textContent = "A fixed reset";
-      analysisSummary.textContent = "This Ducky One 2 example uses the nominal travel of Cherry MX Red switches. I modeled the reset range to show the difference between depth and distance.";
+      analysisSummary.textContent = "This Ducky One 2 example uses Cherry MX Red switches. The first tap starts at 2.00 mm. Here, the key must rise to 1.99 mm before it can register another tap.";
       fillList(profilePros, [
         "Press from the top to 2.00 mm for the first tap. Keep pressing to 4.00 mm.",
-        "Lift 2.10 mm in one motion. You end at 1.90 mm on the rail, past the 1.99 mm reset edge in this model.",
-        "Press down 0.10 mm to cross 2.00 mm again for the second tap."
+        "Lift by 2.10 mm. The key resets on the way up and stops at 1.90 mm from the top.",
+        "Press down another 0.10 mm. The second tap registers at 2.00 mm."
       ]);
       fillList(profileCons, [
-        "If you only lift to 2.10 mm, this switch still reads one held input.",
-        "Your switch can reset at a different depth. Check the specifications or measure it before using this comparison."
+        "Lifting to a depth of 2.10 mm is different. The key has moved up just 1.90 mm, so the first tap is still held.",
+        "The reset depth is an example. Check your own switch’s specifications or measure where it resets."
       ]);
       profilePath.textContent = "Now select the Lekker example. Keep the first press at 2.00 mm and compare where the first tap releases and the second tap starts.";
       return;
     }
 
     const release = depth(c.bo - c.rtd);
-    const limit = Math.min(release, depth(c.bo - c.rta));
+    const {latest: limit, exactBoundary} = readyZoneInfo(c);
     const start = normalReleaseTarget(c);
     const second = depth(start + c.rta);
     const current = c.profile === "current";
-    const example = c.profile === "pvp";
-    const releaseCheck = c.profile === "training";
+    const adjust = c.rta > 0.10
+      ? "Try 0.10 mm less RT A if your keyboard allows it."
+      : "Only try a smaller RT A if your keyboard supports one. Otherwise, keep this value and check your timing.";
+    const room = c.profile === "room";
     const compare = c.profile === "heTransition";
-    analysisTitle.textContent = current ? "My Wooting 60HE" : example ? "Can both taps register?" : releaseCheck ? "An earlier release" : compare ? "Same first press, different reset" : "Your double tap";
+    // A narrow repeat range can put two checkpoints at the same depth.
+    els.cycleText4.textContent = start === release
+      ? "Start pressing again at the release point. RT A measures from here."
+      : "Keep lifting, then press again. RT A measures from where you stop lifting.";
+    els.cycleText6.textContent = second === c.bo
+      ? "Here the second tap registers right at the bottom. Steps 5 and 6 happen together."
+      : "Keep pressing. The keyboard still reads the key as held.";
+    analysisTitle.textContent = current || room ? "My Wooting 60HE" : compare ? "Same first press, different reset" : "Your double tap";
     analysisSummary.textContent = current
-      ? "I use Gateron Magnetic Jade switches. My regular keys actuate at 0.60 mm and Space at 0.40 mm. Rapid Trigger is on for all 61 keys, with split sensitivity at 1.30 mm RT A and 0.25 mm RT D. Continuous Rapid Trigger is off."
-      : example
-      ? "I start with an intentional first press, then try the remaining travel minus 0.10 mm for RT A. Here, 3.30 − 1.50 − 0.10 gives 1.70 mm. I start RT D at 0.55 mm."
-      : releaseCheck
-      ? "Dropping RT D from 0.55 to 0.45 mm releases the key 0.10 mm sooner on the way up. The second press still needs 1.70 mm after you change direction."
+      ? "I use Gateron Magnetic Jade switches. My movement keys actuate at 0.60 mm, Left Shift at 2.00 mm and Space at 0.40 mm. I set RT A to 0.30 mm and RT D to 0.20 mm on all 61 keys. Continuous Rapid Trigger is off."
+      : room
+      ? "In the Training Room I used 0.60 mm actuation, 1.30 mm RT A and 0.25 mm RT D on my movement keys. Switch to Clan War to see my current settings. The second press is 1.00 mm shorter and the release takes 0.05 mm less lift."
       : compare
-      ? "This Wooting Lekker V2 L60 example keeps the same 2.00 mm first press and 4.00 mm bottom-out as the Cherry MX Red. Split Rapid Trigger changes how the repeat works."
-      : "Run this example with the values your keyboard supports. The tester models one key with split sensitivity on and Continuous Rapid Trigger off.";
+      ? "This Wooting Lekker V2 L60 example keeps the same 2.00 mm first press and 4.00 mm bottom-out as the Cherry MX Red. With Rapid Trigger on, you can release and repeat the tap before the key returns to 2.00 mm."
+      : "Use values your keyboard supports. Set RT A for how far you press again and RT D for how far you lift. Continuous Rapid Trigger is off.";
     fillList(profilePros, [
       "Press to " + fmt(c.act) + " mm, then continue to the bottom at " + fmt(c.bo) + " mm.",
       "Lift " + fmt(c.rtd) + " mm. The first tap releases at " + fmt(release) + " mm.",
-      "Turn back down at " + fmt(start) + " mm. Add " + fmt(c.rta) + " mm of RT A and the next tap registers at " + fmt(second) + " mm."
+      (start < release ? "Keep lifting to the " + fmt(start) + " mm mark. " : "") + "Press down " + fmt(c.rta) + " mm from here. The second tap registers at " + fmt(second) + " mm."
     ]);
     fillList(profileCons, [
       limit === c.act
-        ? "Only a reversal exactly at " + fmt(c.act) + " mm fits this Rapid Trigger example. That leaves no margin for a different lift."
-        : "After bottom-out, turn back down between " + fmt(c.act) + " and " + fmt(limit) + " mm for a Rapid Trigger repeat. Rise above actuation and the next press uses fixed actuation.",
+        ? "To repeat with Rapid Trigger, you’d have to start pressing again at exactly " + fmt(c.act) + " mm. That leaves no room for error."
+        : "After pressing to the bottom, start the next press between " + fmt(c.act) + " and " + fmt(limit) + " mm. That’s the repeat range. Lift above actuation and the next tap starts at the original actuation point.",
       release > limit
-        ? "Reversing right at release would put the next tap at " + fmt(release + c.rta) + " mm, past bottom-out. You still need to lift another " + fmt(release - limit) + " mm."
-        : "RT D limits how soon you can turn back down. Check that the key actually released before trying the next tap."
+        ? "The first tap is already off at " + fmt(release) + " mm. In this model, lifting another " + fmt(release - limit) + " mm gives you room to press " + fmt(c.rta) + " mm back down."
+        : release < exactBoundary
+        ? "At the RT A limit of " + fmt(exactBoundary) + " mm, the key is still held. Lift to " + fmt(release) + " mm to release it before pressing again."
+        : "Wait for the first tap to release. Pressing again too soon leaves the first tap held."
     ]);
     profilePath.textContent = current
-      ? "I tested this setup in the FreeStyle GunZ Training Room on December 18, 2026. I still need to check it in full Clan War and TDM matches. The demo models one direction key with 3.30 mm of travel. Choose the first practice example to follow the guide."
-      : example
-      ? "Save your standing aim first. With Rapid Trigger off, find a first press you can control. Turn it on, check what your software accepts and confirm a double tap in game. If that takes a forced lift, reduce RT A until the repeat feels natural."
-      : releaseCheck
-      ? "Try full dashes, then cut them short during slash shots without aiming. If the chain gets too fast to control, raise RT D by 0.05 mm. Save a clean run before you add aim."
+      ? "I confirmed 0.30 mm RT A and 0.25 mm RT D in FreeStyle GunZ Clan War. I’ve since lowered RT D to 0.20 mm. To replay that match setup, change just RT D back to 0.25 mm."
+      : room
+      ? "I saved this Training Room profile before testing in Clan War. To compare both profiles, select step 2 and lift to the 2.00 mm mark. Press again. Watch when the second tap registers."
       : compare
-      ? "Watch where your finger reverses. The earlier release only helps if there’s enough travel left for a second press."
-      : "Compare five minutes of aimed movement with your standing aim. If releases are clean but second taps keep coming late and shots fall short, try 0.10 mm less RT A. Recheck RT D. Save your Training Room result before testing in Clan War or TDM.";
+      ? "Watch where you stop lifting. An earlier release only helps if you have enough room left to press down for the next tap."
+      : "After five minutes of moving and shooting, compare where your shots land with your shots while standing still. If the key releases cleanly but the second tap keeps registering late and your aim stops short, check your timing first. " + adjust + " Recheck RT D and save your settings before playing a match.";
   }
 
   function railGeometry() {
@@ -1315,13 +1339,13 @@ body.mechanical-profile #rtdField{display:none}
       els.switchColorField.hidden = false;
       els.bo.readOnly = false;
       els.bo.classList.add("manual-bo");
-      els.boModeLabel.textContent = "enter manually for this switch";
+      els.boModeLabel.textContent = "enter total travel in mm";
       if (forceClearCustom) els.bo.value = "";
     } else {
       els.switchColorField.hidden = true;
       els.bo.readOnly = true;
       els.bo.classList.remove("manual-bo");
-      els.boModeLabel.textContent = "example depth";
+      els.boModeLabel.textContent = "total travel in mm";
       els.bo.value = selected.bottomOut.toFixed(2);
     }
     const colorKey = els.switchSelect.value === "lekker" ? "yellow" : (els.switchSelect.value === "ducky" ? "red" : (els.switchSelect.value === "other" ? els.switchColor.value : "jade"));
@@ -1398,41 +1422,45 @@ body.mechanical-profile #rtdField{display:none}
   function configureProfileLanguage(p) {
     const mechanical = !!p.mechanical;
     els.rtaLabel.textContent = mechanical ? "Second ON" : "RT A";
-    els.rtaHelp.textContent = mechanical ? "fixed at the 2.00 mm actuation point" : "downward travel for the next tap";
+    els.rtaHelp.textContent = mechanical ? "fixed at the 2.00 mm actuation point" : "how far to press again";
     els.rtdLabel.textContent = mechanical ? "Reset behavior" : "RT D";
-    els.rtdHelp.textContent = mechanical ? "fixed mechanical reset" : "upward travel for release";
+    els.rtdHelp.textContent = mechanical ? "fixed mechanical reset" : "how far to lift to release";
     els.deadZoneLabel.textContent = "Travel after actuation";
     els.offPointLabel.textContent = mechanical ? "Modeled reset range" : "Release after bottom-out";
-    els.readyPointLabel.textContent = mechanical ? "Lift from 4.00 mm to reset" : "RT A turn limit";
-    els.zoneWidthLabel.textContent = mechanical ? "Second fixed activation" : "Reversal window after bottom-out";
+    els.readyPointLabel.textContent = mechanical ? "Lift from 4.00 mm to reset" : "Deepest start after release";
+    els.zoneWidthLabel.textContent = mechanical ? "Second tap depth" : "Width of the repeat range";
     els.miniOffLabel.textContent = mechanical ? "Modeled reset" : "Release after bottom-out";
-    els.miniReadyLabel.textContent = mechanical ? "Second fixed ON" : "RT A boundary";
+    els.miniReadyLabel.textContent = mechanical ? "Second tap depth" : "Deepest start after release";
     els.testerLede.innerHTML = mechanical
       ? "Start with the Cherry MX Red example. Press to 2.00 mm, continue to 4.00 mm and lift back to 1.90 mm. Watch the switch reset before you press to 2.00 mm again."
       : methodLede;
-    els.cycleTitle1.textContent = mechanical ? "1 · Start fully released" : "1 · First activation";
-    els.cycleText1.textContent = mechanical ? "Begin at 0.00 mm. The key is OFF." : "Press to actuation. The first input turns ON.";
-    els.cycleTitle2.textContent = mechanical ? "2 · First activation" : "2 · First bottom-out";
-    els.cycleText2.textContent = mechanical ? "Press to 2.00 mm. The first input turns ON." : "Continue to the bottom of the switch while the key stays ON.";
-    els.cycleTitle3.textContent = mechanical ? "3 · First bottom-out" : "3 · RT D release";
-    els.cycleText3.textContent = mechanical ? "Continue to 4.00 mm. The key bottoms out and stays ON." : "Lift by RT D so the first input turns OFF.";
-    els.cycleTitle4.textContent = mechanical ? "4 · One-motion reset" : "4 · Change direction";
-    els.cycleText4.textContent = mechanical ? "Lift from 4.00 mm to 1.90 mm in one continuous motion. The key turns OFF." : "Stop lifting and begin the second press. RT A starts here.";
-    els.cycleTitle5.textContent = "5 · Second activation";
-    els.cycleText5.textContent = mechanical ? "Press to 2.00 mm again. The second input turns ON." : "Press by RT A. The second input turns ON.";
-    els.cycleTitle6.textContent = "6 · Second bottom-out";
-    els.cycleText6.textContent = mechanical ? "Continue to 4.00 mm again. The key bottoms out and stays ON." : "Continue to the bottom of the switch while the key stays ON.";
+    els.cycleTitle1.textContent = mechanical ? "1 · Start fully released" : "1 · First tap";
+    els.cycleText1.textContent = mechanical ? "Begin at 0.00 mm. The key is OFF." : "Press to the actuation point. The first tap registers.";
+    els.cycleTitle2.textContent = mechanical ? "2 · First tap" : "2 · Press to the bottom";
+    els.cycleText2.textContent = mechanical ? "Press to 2.00 mm. The first input turns ON." : "Keep pressing. The keyboard still reads the key as held.";
+    els.cycleTitle3.textContent = mechanical ? "3 · Press to the bottom" : "3 · RT D release";
+    els.cycleText3.textContent = mechanical ? "Continue to 4.00 mm. The key bottoms out and stays ON." : "Lift by the RT D distance to release the first tap.";
+    els.cycleTitle4.textContent = mechanical ? "4 · Lift to reset" : "4 · Start pressing again";
+    if (mechanical) els.cycleText4.textContent = "Lift from 4.00 mm to 1.90 mm in one continuous motion. The key turns OFF.";
+    els.cycleTitle5.textContent = "5 · Second tap";
+    els.cycleText5.textContent = mechanical ? "Press to 2.00 mm again. The second input turns ON." : "Press down by the RT A distance. The second tap registers.";
+    els.cycleTitle6.textContent = "6 · Reach the bottom again";
+    if (mechanical) els.cycleText6.textContent = "Continue to 4.00 mm again. The key bottoms out and stays ON.";
     els.formulaNote.innerHTML = mechanical
       ? '<b>Mechanical comparison</b><br>The 1.90 to 1.99 mm reset range is an example. Check your own switch for its actual reset point.'
-      : '<b>Standard Rapid Trigger</b><br>With Continuous off, RT D measures lift from your deepest active press. RT A measures travel from where you start pressing again. Lifting above actuation resets the key to fixed actuation. This model counts a turn exactly at actuation as inside Rapid Trigger.<span class="color-rule">The Jade example uses 3.30 mm. Wooting lists 3.50 ± 0.20 mm. Select “Other / custom HE switch” to enter your travel. Color only changes the diagram.</span>';
+      : '<b>Standard Rapid Trigger</b><br>Read the slider from the top (0.00 mm) to the bottom (full travel). The RT A limit shows where you have enough room to press again. The key also has to release. The shaded range shows where both are possible. This model includes the actuation point. If you lift above it, the next tap uses normal actuation because Continuous Rapid Trigger is off.<span class="color-rule">The Jade example uses 3.30 mm. Wooting lists 3.50 ± 0.20 mm. Select “Other Hall Effect switch” to enter your travel. Color only changes the diagram.</span>';
   }
 
-  function applyMode(mode) {
+  function selectMode(mode) {
     state.currentMode = ["method", "steam", "transition"].includes(mode) ? mode : "method";
     document.querySelectorAll("[data-profile-group]").forEach(group => {
       group.hidden = group.dataset.profileGroup !== state.currentMode;
     });
     setPressed(".mode-btn", "mode", state.currentMode);
+  }
+
+  function applyMode(mode) {
+    selectMode(mode);
     const steamPreview = state.currentMode === "steam";
     document.body.classList.toggle("steam-preview", steamPreview);
     document.querySelector(".tester-stage .grid").inert = steamPreview;
@@ -1440,26 +1468,27 @@ body.mechanical-profile #rtdField{display:none}
     if (steamPreview) {
       finishAuto();
       setPressed(".profile-btn[data-profile]", "profile", null);
-      els.testerLede.textContent = "Steam GunZ testing is pending. Choose GunZ practice to enter your values or compare the two switches.";
+      els.testerLede.textContent = "I haven’t tested Steam GunZ yet. Choose FreeStyle GunZ to try your values, or select Cherry MX Red vs Lekker V2 L60 to compare the switches.";
       return;
     }
-    // The guide can open the first exercise directly while the standard launch shows my setup.
-    applyProfile(state.currentMode === "transition" ? "mechanical" : mode === "practice" ? "pvp" : "current");
+    // Only select a known saved profile or the blank form. Old links open Clan War.
+    const selected = mode === "room" || mode === "custom" ? mode : "current";
+    applyProfile(state.currentMode === "transition" ? "mechanical" : selected);
   }
 
   function eventMath() {
     const c = cfg();
     if (state.reversalPoint !== null) {
-      if (currentReentryMode(c) === "fixed") return "The next input uses fixed actuation at " + fmt(c.act) + " mm.";
+      if (currentReentryMode(c) === "fixed") return "The next tap uses the original actuation point at " + fmt(c.act) + " mm.";
       const target = nextOnDepth(c);
-      return "Turn at " + fmt(state.reversalPoint) + " + RT A " + fmt(c.rta) + " = " + fmt(target) + " mm." +
-        (target > c.bo ? " This target is past bottom-out." : "");
+      return "Next tap depth = " + fmt(state.reversalPoint) + " mm start + " + fmt(c.rta) + " mm RT A = " + fmt(target) + " mm." +
+        (target > c.bo ? " The key can’t go that deep." : "");
     }
     if (c.mechanical) return "Fixed actuation at 2.00 mm. The example resets at 1.99 mm on the way up.";
     const peak = state.deepest ?? c.bo;
-    if (depth(peak - c.rtd) < c.act) return "Lifting above " + fmt(c.act) + " mm ends Standard RT before the full RT D lift.";
-    return (state.deepest === null ? "From bottom-out, " : "From the deepest press, ") +
-      fmt(peak) + " − RT D " + fmt(c.rtd) + " = " + fmt(peak - c.rtd) + " mm.";
+    if (depth(peak - c.rtd) < c.act) return "Lifting above " + fmt(c.act) + " mm ends Rapid Trigger before you lift the full RT D distance.";
+    return (state.deepest === null ? "Release if you press to the bottom = " : "Release from this press = ") +
+      fmt(peak) + " mm − " + fmt(c.rtd) + " mm RT D = " + fmt(peak - c.rtd) + " mm.";
   }
 
   function logEvent(text, kind="", focus="") {
@@ -1539,9 +1568,9 @@ body.mechanical-profile #rtdField{display:none}
         state.reversalPoint = null;
         state.bottomLogged = false;
         const released = c.mechanical
-          ? "The switch reached the modeled reset edge at " + fmt(c.resetHigh) + " mm."
+          ? "The switch reset at " + fmt(c.resetHigh) + " mm."
           : depth(state.deepest - c.rtd) < c.act
-          ? "The key lifted above actuation before completing RT D."
+          ? "You lifted above the actuation point before reaching the full RT D distance."
           : "The key released at " + fmt(state.deepest - c.rtd) + " mm after " + fmt(c.rtd) + " mm of lift.";
         logEvent(released, "good", "The input is off. You can keep lifting before you press again.");
       }
@@ -1555,10 +1584,11 @@ body.mechanical-profile #rtdField{display:none}
       if (state.reversalPoint === null) {
         state.reversalPoint = previous;
         const target = nextOnDepth(c);
-        logEvent("You lifted " + fmt(state.deepest - previous) + " mm and turned back down at " + fmt(previous) + " mm.",
+        // After a partial retry, the last active depth no longer tells us the lift distance.
+        logEvent("You started pressing again at " + fmt(previous) + " mm.",
           target > c.bo ? "bad" : "good",
           target > c.bo ? "There isn’t enough travel left for RT A. Lift farther and try again." :
-          currentReentryMode(c) === "fixed" ? "Press through fixed actuation." : "RT A measures downward travel from this turn.");
+          currentReentryMode(c) === "fixed" ? "Press to the original actuation point." : "RT A measures how far you press from here.");
       }
       const target = nextOnDepth(c);
       if (v >= target) {
@@ -1568,7 +1598,7 @@ body.mechanical-profile #rtdField{display:none}
         state.deepest = v;
         logEvent("The next tap turned on at " + fmt(target) + " mm.", "good",
           currentReentryMode(c) === "fixed" ? "The key crossed fixed actuation again." :
-          target === c.bo ? "This turn used every bit of the remaining travel." : "Compare the distance from the turn with your RT A setting.");
+          target === c.bo ? "The second tap registered just as the key reached the bottom." : "Compare how far you pressed from that starting depth with your RT A setting.");
       }
     }
 
@@ -1579,14 +1609,15 @@ body.mechanical-profile #rtdField{display:none}
     render();
   }
 
-  function render() {
+  function render(selectedStep) {
     const c = cfg();
 
     const p = profiles[state.currentProfile] || {title:"Your profile"};
     const dead = c.bo - c.act;
     const off = c.bo - c.rtd;
     const info = readyZoneInfo(c);
-    const ready = c.mechanical ? c.resetLow : info.exactBoundary;
+    // The rail marks physical room for RT A. The readouts also require an RT D release.
+    const ready = c.mechanical ? c.resetLow : info.latest;
     const zone = c.mechanical ? c.resetHigh - c.resetLow : info.zone;
 
     const mode = currentReentryMode(c);
@@ -1597,7 +1628,7 @@ body.mechanical-profile #rtdField{display:none}
     els.offPoint.textContent = c.mechanical ? fmt(c.resetLow) + " to " + fmt(c.resetHigh) + " mm" : fmt(off) + " mm";
     els.readyPoint.textContent = c.mechanical ? "2.01 to 2.10 mm" : fmt(ready) + " mm";
     const isReadyPoint = Math.abs(zone) <= 0.001;
-    els.zoneWidth.textContent = c.mechanical ? "2.00 mm" : (zone > 0.001 ? fmt(zone) + " mm" : (isReadyPoint ? "point" : "none"));
+    els.zoneWidth.textContent = c.mechanical ? "2.00 mm" : (zone > 0.001 ? fmt(zone) + " mm" : (isReadyPoint ? "One depth only" : "No room"));
     els.zoneWidth.className = (zone > 0.001 || isReadyPoint) ? "green" : "orange";
 
     els.miniAct.textContent = fmt(c.act) + " mm";
@@ -1629,7 +1660,8 @@ body.mechanical-profile #rtdField{display:none}
       });
     } else {
       let currentStep = 0;
-      if (state.active && !state.rtaReactivated) currentStep = atBottom ? 2 : 1;
+      if (selectedStep) currentStep = selectedStep;
+      else if (state.active && !state.rtaReactivated) currentStep = atBottom ? 2 : 1;
       else if (state.rtDeactivated && state.reversalPoint === null) currentStep = 3;
       else if (state.rtDeactivated && state.reversalPoint !== null) currentStep = 4;
       else if (state.active && state.rtaReactivated) currentStep = atBottom ? 6 : 5;
@@ -1663,9 +1695,9 @@ body.mechanical-profile #rtdField{display:none}
     const showWindow = !c.mechanical && windowEnd >= c.act;
     positionLabels([
       [els.mAct, c.act, "Actuation"],
-      [els.mReady, c.mechanical ? c.resetLow : ready, c.mechanical ? "Lift example" : "RT A limit"],
-      [els.mOff, c.mechanical || releaseAt >= c.act ? releaseAt : null, c.mechanical ? "Reset" : "Release"],
-      [els.mRev, state.reversalPoint, "Turn"],
+      [els.mReady, c.mechanical ? c.resetLow : info.exactBoundary, c.mechanical ? "Lift stops" : "RT A limit"],
+      [els.mOff, c.mechanical || releaseAt >= c.act ? releaseAt : null, c.mechanical ? "Reset" : showReactivatedState ? "Next release" : "Release"],
+      [els.mRev, state.reversalPoint, "Press starts"],
       [els.mBottom, c.bo, "Bottom"]
     ], c.bo);
     for (const strip of [els.readyZone, els.reversalCorridor]) {
@@ -1686,13 +1718,13 @@ body.mechanical-profile #rtdField{display:none}
     els.releaseProgress.style.width = clamp((release / needed) * 100, 0, 100) + "%";
 
     els.reversalVal.textContent = state.reversalPoint === null ? "Not set" : fmt(state.reversalPoint) + " mm";
-    els.reentryMode.textContent = mode === "rta" ? "RT A second tap" : (mode === "fixed" ? "Normal actuation" : "Waiting for direction change");
+    els.reentryMode.textContent = mode === "rta" ? "RT A second tap" : (mode === "fixed" ? "Normal actuation" : "Waiting for press");
     els.nextOnTarget.textContent = nextOn === null ? "Waiting" : fmt(nextOn) + " mm";
     if (state.active && state.rtaReactivated) {
       els.nextOnPreview.textContent = "✓ Active again";
     } else {
       els.nextOnPreview.textContent = nextOn === null
-        ? (!state.everActuated ? "Press to start" : state.active ? "Lift to release" : c.mechanical || state.current < c.act ? "Fixed actuation" : state.current > ready ? "Lift farther" : "Ready to turn")
+        ? (!state.everActuated ? "Press to start" : state.active ? "Lift to release" : c.mechanical || state.current < c.act ? "Fixed actuation" : state.current > ready ? "Lift farther" : "Press again")
         : (nextOn > c.bo ? "Lift farther" : fmt(nextOn) + " mm");
     }
 
@@ -1720,7 +1752,7 @@ body.mechanical-profile #rtdField{display:none}
 
     if (!state.everActuated) {
       els.stateBox.dataset.state = "idle";
-      els.stateTitle.textContent = "Waiting for actuation";
+      els.stateTitle.textContent = "Ready for the first tap";
       els.stateDetail.textContent = "Press to " + fmt(c.act) + " mm or deeper.";
       els.inputStateBadge.textContent = "INPUT RELEASED";
       els.inputStateBadge.style.color = "var(--cyan)";
@@ -1729,7 +1761,7 @@ body.mechanical-profile #rtdField{display:none}
         els.stateBox.dataset.state = "bad-release";
         els.stateTitle.textContent = "The key is still held";
         els.stateDetail.textContent = !c.mechanical && releaseAt < c.act
-          ? "You pressed partway down. Lift above " + fmt(c.act) + " mm to end Standard RT."
+          ? "You pressed partway down. Lift toward the top until the depth is less than " + fmt(c.act) + " mm."
           : "Lift another " + fmt(state.current - releaseAt) + " mm to reach " + fmt(releaseAt) + " mm and release the key.";
       } else {
         els.stateBox.dataset.state = "active";
@@ -1740,7 +1772,7 @@ body.mechanical-profile #rtdField{display:none}
             : "RT A registered the next tap at " + fmt(nextOn) + " mm.";
         } else {
           els.stateDetail.textContent = !c.mechanical && releaseAt < c.act
-            ? "Keep pressing, or lift above actuation to reset."
+            ? "Press farther down, or lift above the actuation point to release the key."
             : "Lift to " + fmt(releaseAt) + " mm to release the first tap.";
         }
       }
@@ -1749,19 +1781,19 @@ body.mechanical-profile #rtdField{display:none}
     } else if (state.rtDeactivated) {
       if (state.reversalPoint === null) {
         els.stateBox.dataset.state = "ready";
-        els.stateTitle.textContent = c.mechanical ? "✓ Fixed reset reached" : state.current < c.act ? "Standard RT ended" : "✓ RT D release reached";
+        els.stateTitle.textContent = c.mechanical ? "✓ Switch reset" : state.current < c.act ? "Back to normal actuation" : "✓ Tap released";
         if (c.mechanical || state.current < c.act) {
-          els.stateDetail.textContent = "Press down to the fixed " + fmt(c.act) + " mm actuation point for the next input.";
+          els.stateDetail.textContent = "Press to " + fmt(c.act) + " mm again for the next tap.";
         } else if (state.current > ready) {
-          els.stateDetail.textContent = "The key released, but RT A still needs more room. Lift another " + fmt(state.current - ready) + " mm to " + fmt(ready) + " mm or closer to actuation.";
+          els.stateDetail.textContent = "Lift another " + fmt(state.current - ready) + " mm to reach " + fmt(ready) + " mm. Then you’ll have enough room to press down by the full RT A distance.";
         } else {
-          els.stateDetail.textContent = "Turn back down here for a second tap at " + fmt(state.current + c.rta) + " mm. Lifting above actuation would start a fresh press.";
+          els.stateDetail.textContent = "Press down from here and the second tap will register at " + fmt(state.current + c.rta) + " mm. If you lift above actuation, the next tap uses the first tap’s setting.";
         }
       } else if (mode === "fixed") {
         els.stateBox.dataset.state = "fixed";
-        els.stateTitle.textContent = "Press-down started in fixed-actuation mode";
+        els.stateTitle.textContent = "Press to the original actuation point";
         els.stateDetail.textContent =
-            "You began pressing again at " + fmt(state.reversalPoint) + " mm after lifting above the actuation point. The second tap now uses the normal " + fmt(c.act) + " mm actuation point.";
+            "You started pressing again at " + fmt(state.reversalPoint) + " mm. The next tap registers at " + fmt(c.act) + " mm, just like the first.";
       } else {
         const target = state.reversalPoint + c.rta;
         const targetAtBottom = Math.abs(target - c.bo) <= 0.001;
@@ -1771,28 +1803,28 @@ body.mechanical-profile #rtdField{display:none}
           const remaining = Math.max(0, c.bo - state.reversalPoint);
           const reachedBottom = Math.abs(state.current - c.bo) <= 0.001;
           els.stateBox.dataset.state = "repress";
-          els.stateTitle.textContent = reachedBottom ? "Bottom-out reached, but RT A is incomplete" : "Press-down started too low for RT A";
+          els.stateTitle.textContent = reachedBottom ? "The key hit the bottom before the second tap" : "You started pressing again too soon";
           els.stateDetail.textContent = reachedBottom
-            ? "The key did reach bottom-out at " + fmt(c.bo) + " mm. The " + fmt(state.reversalPoint) +
-              " mm reading is where you stopped lifting and began pressing down. That left " + fmt(remaining) +
-              " mm before bottom-out, but RT A needs " + fmt(c.rta) + " mm. Lift to the " + fmt(c.bo - c.rta) +
-              " mm RT A boundary or higher on the rail, then press down again."
-            : "You began pressing down at " + fmt(state.reversalPoint) + " mm. Only " + fmt(remaining) +
-              " mm remains before bottom-out, but RT A needs " + fmt(c.rta) + " mm. Lift to the " + fmt(c.bo - c.rta) +
-              " mm RT A boundary or higher on the rail, then press down again.";
+            ? "The key stopped at " + fmt(c.bo) + " mm. Starting at " + fmt(state.reversalPoint) +
+              " mm left only " + fmt(remaining) +
+              " mm to press. RT A needs " + fmt(c.rta) +
+              " mm. Lift to " + fmt(c.bo - c.rta) + " mm on the slider and press again."
+            : "Starting at " + fmt(state.reversalPoint) + " mm leaves only " + fmt(remaining) +
+              " mm to press. RT A needs " + fmt(c.rta) + " mm. Lift to " + fmt(c.bo - c.rta) +
+              " mm on the slider and press again.";
         } else if (state.lastDirection.indexOf("pressing") === 0 && down < c.rta - 0.001) {
           els.stateBox.dataset.state = "repress";
-          els.stateTitle.textContent = "Second tap is still moving down";
+          els.stateTitle.textContent = "Keep pressing for the second tap";
           els.stateDetail.textContent = targetAtBottom
-            ? "You began pressing down at " + fmt(state.reversalPoint) + " mm. Keep pressing down " + fmt(c.rta - down) +
-               " mm more. With these values, the keyboard recognizes the second tap exactly at bottom-out " + fmt(c.bo) + " mm."
-            : "You began pressing down at " + fmt(state.reversalPoint) + " mm. Keep pressing down " + fmt(c.rta - down) +
-              " mm more for the keyboard to recognize the second tap at " + fmt(displayTarget) + " mm.";
+            ? "You started at " + fmt(state.reversalPoint) + " mm. Press another " + fmt(c.rta - down) +
+               " mm. The tap will register at the bottom, " + fmt(c.bo) + " mm."
+            : "You started at " + fmt(state.reversalPoint) + " mm. Press another " + fmt(c.rta - down) +
+              " mm to register the tap at " + fmt(displayTarget) + " mm.";
         } else {
           els.stateBox.dataset.state = "ready";
-          els.stateTitle.textContent = "Press-down started";
+          els.stateTitle.textContent = "Second press started";
           els.stateDetail.textContent =
-            "RT A now measures the second tap downward from the " + fmt(state.reversalPoint) + " mm point where you began pressing again.";
+            "RT A measures how far you press down from " + fmt(state.reversalPoint) + " mm.";
         }
       }
       els.inputStateBadge.textContent = "INPUT RELEASED";
@@ -1840,7 +1872,7 @@ body.mechanical-profile #rtdField{display:none}
     state.suppressLogs = false;
     els.log.innerHTML = "";
     state.eventCount = 0;
-    render();
+    render(step);
 
     if (c.mechanical) {
       const messages = {
@@ -1848,18 +1880,24 @@ body.mechanical-profile #rtdField{display:none}
         2:["The first press reached the fixed 2.00 mm actuation point. The key is ON.", "The switch can continue downward while the input stays active."],
         3:["The first press reached 4.00 mm bottom-out. The key is still ON.", "Bottom-out does not reset the switch."],
         4:["The key lifted upward in one motion from 4.00 mm to 1.90 mm and is OFF.", "The key moved 2.10 mm upward and passed through the modeled reset range."],
-        5:["The second press reached the same fixed 2.00 mm actuation point. The key is ON again.", "The second activation occurs at 2.00 mm, not at the 1.90 mm reset position."],
-        6:["The second press reached 4.00 mm bottom-out. The key remains ON.", "The complete mechanical cycle ends at the bottom of the 0.00 to 4.00 mm rail."]
+        5:["The second press reached the same fixed 2.00 mm actuation point. The key is ON again.", "You only needed to press 0.10 mm from the point where you stopped lifting."],
+        6:["The second press reached 4.00 mm bottom-out. The key remains ON.", "Lift again to reset the switch for another tap."]
       };
       logEvent(messages[step][0], step === 1 ? "" : "good", messages[step][1]);
     } else {
+      const release = depth(c.bo - c.rtd);
+      const start = normalReleaseTarget(c);
+      const atLimit = depth(start + c.rta) === c.bo;
+      const afterRelease = start === release
+        ? "In this example, the second press starts right where the first tap releases."
+        : "Keep lifting to " + fmt(start) + " mm in this example. The next press starts there.";
       const messages = {
         1:["The first tap was recognized at " + fmt(c.act) + " mm.", "Actuation controls the first press from a released key."],
-        2:["The first press reached " + fmt(c.bo) + " mm bottom-out and remains active.", "Bottom-out is the deepest switch position, not a release."],
-        3:["The first tap released after " + fmt(c.rtd) + " mm of upward travel.", "RT D controls how far the key lifts before the input turns OFF."],
-        4:["The key changed direction at " + fmt(state.reversalPoint) + " mm and began the second press.", "RT A begins measuring downward travel from this reversal point."],
-        5:["The second tap was recognized at " + fmt(state.current) + " mm.", "The next press becomes active after the configured RT A travel."],
-        6:["The second press reached " + fmt(c.bo) + " mm bottom-out and remains active.", "The complete Rapid Trigger cycle ends at the bottom of the switch rail."]
+        2:["The first press reached " + fmt(c.bo) + " mm bottom-out and remains active.", "The key has reached the bottom. Lift to release the first tap."],
+        3:["The first tap released after " + fmt(c.rtd) + " mm of upward travel.", afterRelease],
+        4:["The key changed direction at " + fmt(state.reversalPoint) + " mm and began the second press.", "RT A measures how far you press from the point where you stopped lifting."],
+        5:["The second tap was recognized at " + fmt(state.current) + " mm.", atLimit ? "The second tap and bottom-out happen together." : "You pressed down by the full RT A distance."],
+        6:["The second press reached " + fmt(c.bo) + " mm bottom-out and remains active.", atLimit ? "The key reached the bottom at the same time as the second tap." : "Lift again to release the second tap."]
       };
       logEvent(messages[step][0], "good", messages[step][1]);
     }
@@ -1923,6 +1961,8 @@ body.mechanical-profile #rtdField{display:none}
         return;
       }
       if (state.currentProfile !== "custom") {
+        // Editing the Lekker example keeps the entered values and reveals the selected profile.
+        if (state.currentMode === "transition") selectMode("method");
         state.currentProfile = "custom";
         els.profileBadge.textContent = "CUSTOM VALUES";
         setPressed(".profile-btn[data-profile]", "profile", "custom");
