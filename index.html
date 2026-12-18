@@ -4,24 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="canonical" href="https://gunz-rt.netlify.app/">
-  <meta name="description" content="A GunZ-first Rapid Trigger guide for establishing actuation, tuning RT A re-press travel, cleaning RT D release travel, and validating the complete movement cycle.">
+  <meta name="description" content="Find your sensitivity in GunZ, learn the slash shot and tune Rapid Trigger so your movement keeps up with your aim.">
   <meta name="theme-color" content="#05080d">
   <meta name="author" content="Hypnatiq">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Rapid Trigger for GunZ">
   <meta property="og:title" content="Rapid Trigger for GunZ">
-  <meta property="og:description" content="Start with a familiar actuation point, then tune RT A and RT D from the GunZ movement you already know.">
+  <meta property="og:description" content="Find your sensitivity in GunZ, learn the slash shot and tune Rapid Trigger so your movement keeps up with your aim.">
   <meta property="og:url" content="https://gunz-rt.netlify.app/">
   <meta property="og:image" content="https://gunz-rt.netlify.app/social-preview.png">
   <link rel="icon" href="favicon.png" type="image/png">
-  <link rel="stylesheet" href="site.css?v=2.7.1">
-  <title>Rapid Trigger for GunZ</title>
+  <link rel="stylesheet" href="site.css?v=2.8.0">
+  <title>GunZ aim, movement and Rapid Trigger guide</title>
 </head>
-<body>
+<body id="top">
   <a class="skip-link" href="#main" data-i18n="skip">Skip to the guide</a>
 
-  <header class="site-header" id="top">
-    <button class="menu-button" id="menuToggle" type="button" aria-label="Open guide contents" aria-expanded="false">☰</button>
+  <header class="site-header">
+    <button class="menu-button" id="menuToggle" type="button" aria-label="Guide contents" aria-controls="guideNav" aria-expanded="false">☰</button>
     <a class="brand" href="#home" aria-label="Rapid Trigger for GunZ home">
       <img class="brand-mark" src="favicon.png" alt="">
       <span><strong>Rapid Trigger for GunZ</strong><small data-i18n="brandSub">Build · Test · Refine</small></span>
@@ -29,27 +29,26 @@
     <div class="progress-track" aria-hidden="true"><span id="progressFill"></span></div>
     <div class="header-tools">
       <label class="sr-only" for="languageSelect" data-i18n="languageLabel">Language</label>
-      <select class="language-select" id="languageSelect" aria-label="Language">
+      <select class="language-select" id="languageSelect">
         <option value="en">English</option><option value="es">Español</option><option value="es-PE">Español (Perú)</option><option value="pt-BR">Português (Brasil)</option><option value="es-VE">Español (Venezuela)</option><option value="ko">한국어</option><option value="ja">日本語</option><option value="zh-CN">简体中文</option>
       </select>
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme">Light</button>
+      <button class="theme-toggle" id="themeToggle" type="button" >Light</button>
       <span class="page-indicator" id="pageIndicator">Page 01 / 10</span>
     </div>
   </header>
 
   <aside class="guide-nav" id="guideNav" aria-label="Guide contents">
     <p class="nav-title" data-i18n="guideContents">Guide contents</p>
-    <a href="#home"><span>01</span><b data-i18n="navHome">Start here</b></a>
-    <a href="#plain"><span>02</span><b data-i18n="navPlain">One dash + key travel</b></a>
-    <a href="#base"><span>03</span><b data-i18n="navBase">Tune actuation</b></a>
-    <a href="#rta"><span>04</span><b data-i18n="navGunz">Tune RT A</b></a>
-    <a href="#rtd"><span>05</span><b data-i18n="navRtd">Tune RT D</b></a>
-    <a href="#test"><span>06</span><b data-i18n="navTest">Validate</b></a>
-    <a href="#tester"><span>07</span><b data-i18n="navTester">Cycle tester</b></a>
-    <a href="#troubleshoot"><span>08</span><b data-i18n="navTrouble">Troubleshooting</b></a>
-    <a href="#glossary"><span>09</span><b data-i18n="navGlossary">Glossary</b></a>
-    <a href="#evidence"><span>10</span><b data-i18n="navEvidence">Sources & help</b></a>
-    <a class="rail-page-link remember-position" href="research-notebook.html" data-i18n="openNotebook">Open the Research Notebook</a>
+    <a href="#home"><span>01</span><b data-i18n="nav0">Start here</b></a>
+    <a href="#aim"><span>02</span><b data-i18n="nav1">Standing aim</b></a>
+    <a href="#plain"><span>03</span><b data-i18n="nav2">First press + dash</b></a>
+    <a href="#rtd"><span>04</span><b data-i18n="nav3">Slash shot + RT D</b></a>
+    <a href="#rta"><span>05</span><b data-i18n="nav4">Aim in motion + RT A</b></a>
+    <a href="#test"><span>06</span><b data-i18n="nav5">Clan War + TDM</b></a>
+    <a href="#tester"><span>07</span><b data-i18n="nav6">Cycle tester</b></a>
+    <a href="#troubleshoot"><span>08</span><b data-i18n="nav7">Troubleshooting</b></a>
+    <a href="#glossary"><span>09</span><b data-i18n="nav8">Glossary</b></a>
+    <a href="#evidence"><span>10</span><b data-i18n="nav9">Sources & help</b></a>
     <div class="side-note">
       <strong data-i18n="readColors">Read the colors.</strong>
       <span class="side-note-intro" data-i18n="colorIntro">Select a colored term for a short definition without leaving your place.</span>
@@ -62,8 +61,8 @@
     </div>
   </aside>
 
-  <div class="section-banner" id="sectionBanner" aria-hidden="true">
-    <div class="section-banner-inner"><b id="bannerPage">Page 01</b><span id="bannerTitle">Home</span><a href="#top">Section start ↑</a></div>
+  <div class="section-banner" id="sectionBanner" inert>
+    <div class="section-banner-inner"><b id="bannerPage">Page 01</b><span id="bannerTitle">Home</span><a href="#home" data-i18n="sectionStart">Section start ↑</a></div>
   </div>
 
   <main class="guide-main" id="main">
@@ -71,255 +70,428 @@
       <div class="hero-inner">
         <div class="site-hero-grid">
           <div class="hero-lead">
-            <span class="version-stamp">Revision 2.7</span>
-            <span class="eyebrow" data-i18n="heroEye">A GunZ movement guide</span>
-            <h1 data-i18n-html="heroTitle">Tune Rapid Trigger<br><span>for the way you move in GunZ.</span></h1>
-            <p class="lede" data-i18n="heroLead">Start with the slash shot, late dash, PPQ, or GDHS movement chain that continues to fail. This guide helps you test whether keyboard travel is contributing to the failure, then adjust the right setting to make your movement cleaner and more consistent.</p>
+            <span class="eyebrow" data-i18n="heroEye">GunZ · Aim, movement and Rapid Trigger</span>
+            <h1><span class="opening" data-i18n="title0">Set your aim first.</span><br><span data-i18n="intro0">Then match your movement to it.</span></h1>
+            <p class="lede" data-i18n="heroLead">If you can track a player while you stand still but lose them on your second dash, leave your sensitivity alone for a minute. Find out which part of the move threw your shot off.</p>
             <div class="hero-actions">
-              <a class="button primary" href="#controls" data-i18n="startMethod">Start the GunZ method</a>
+              <a class="button primary" href="#aim" data-i18n="startMethod">Start with standing aim →</a>
               <a class="button" href="#tester" data-i18n="openTester">Open the cycle tester</a>
+              <a class="button" id="scoreLink" hidden href="#practice" data-i18n="score">Score ten starts</a>
             </div>
           </div>
-          <aside class="hero-route-card" aria-label="Choose a GunZ testing route">
-            <span class="route-kicker">Choose the problem you feel</span>
-            <h2>Start with what went wrong in GunZ.</h2>
-            <p>You do not need to read like an engineer. Start with what your character is doing.</p>
-            <nav class="route-links" aria-label="Quick GunZ routes">
-              <a href="#base"><b>01</b><span>The first press feels unfamiliar</span><i>→</i></a>
-              <a href="#rta"><b>02</b><span>My next dash breaks my shot rhythm</span><i>→</i></a>
-              <a href="#rtd"><b>03</b><span>The late dash does not clear</span><i>→</i></a>
-              <a href="#troubleshoot"><b>04</b><span>I know the symptom, not the cause</span><i>→</i></a>
+          <aside class="hero-route-card" aria-label="Practice shortcuts">
+            <span class="route-kicker">Training Room</span>
+            <h2>What happens in game?</h2>
+            <p>New to GunZ? Start with aim and work down the page. If you already know the move, jump to the part that keeps breaking.</p>
+            <nav class="route-links" aria-label="Choose a symptom">
+              <a href="#aim"><b>01</b><span>I lose the target even when I stand still.</span><i>→</i></a>
+              <a href="#base"><b>02</b><span>I walk when I mean to dash.</span><i>→</i></a>
+              <a href="#rtd"><b>03</b><span>My return dash turns into a tumble.</span><i>→</i></a>
+              <a href="#rta"><b>04</b><span>My next shot lands behind the player.</span><i>→</i></a>
+              <a href="#test"><b>05</b><span>I only miss under pressure.</span><i>→</i></a>
+              <a href="#server"><b>06</b><span>I’m switching servers. What should I check?</span><i>→</i></a>
             </nav>
-            <div class="hero-result"><span>Latest FGunz checkpoint</span><strong>0.60 mm actuation · 0.15 mm RT A · 0.25 mm RT D</strong></div>
           </aside>
         </div>
-        <article class="panel control-intro" id="controls"><h3 data-i18n="threeJobs">Tune three settings in this order.</h3>
+        <p class="callout" data-i18n="limits">You can repeat these drills on any GunZ server. I developed and tested the method in FreeStyle GunZ. Save your current settings, then check what works on the server you play.</p>
+        <p class="language-note" data-i18n="coverage">Choose a language for the navigation, headings and practice summaries. Detailed instructions and the tester are in English.</p>
+        <div class="gunz-path" aria-label="Four practice phases">
+          <article><b>01</b><strong>Standing aim</strong><span>Track a moving player and save your sensitivity.</span><a class="detail-button path-action" href="#aim" data-i18n="visit0">Visit Standing aim →</a></article>
+          <article><b>02</b><strong>Movement alone</strong><span>Set the first press. Get a full dash, then a clean return.</span><a class="detail-button path-action" href="#plain" data-i18n="visit1">Visit First press + dash →</a></article>
+          <article><b>03</b><strong>Aim in motion</strong><span>Go from walking to two aimed shots without losing your rhythm.</span><a class="detail-button path-action" href="#rta" data-i18n="visit2">Visit Aim in motion + RT A →</a></article>
+          <article><b>04</b><strong>Team play</strong><span>Check the same movement under pressure across a full map.</span><a class="detail-button path-action" href="#test" data-i18n="visit3">Visit Clan War + TDM →</a></article>
+        </div>
+        <article class="panel stack-card" id="controls">
+          <h3>What changes when you turn on Rapid Trigger?</h3>
+          <p>A dash takes two taps in the same direction. The keyboard has to send a press, a release and a second press in time. Rapid Trigger lets you change how much you lift and press again. You still make both taps.</p>
           <div class="grid-3">
-            <div class="mini-card"><button class="term-link term-tech" data-term="actuation">Actuation</button><p><strong data-i18n="inGunz">In GunZ:</strong> how far you press a fully released key before the first tap is sent.</p><p><strong data-i18n="official">Keyboard behavior:</strong> the fixed depth where the keyboard first reports the key as pressed.</p><a class="detail-button remember-position" href="research-notebook.html#stage-actuation">See why I changed actuation →</a></div>
-            <div class="mini-card"><button class="term-link term-a" data-term="rta">RT A · Activate</button><p><strong data-i18n="inGunz">In GunZ:</strong> how much you press down again before the second tap, or a later repeated tap, is sent.</p><p><strong data-i18n="official">Keyboard behavior:</strong> the downward distance that starts the next press after your finger changes direction.</p><a class="detail-button remember-position" href="research-notebook.html#stage-rta">See how I tested RT A →</a></div>
-            <div class="mini-card"><button class="term-link term-d" data-term="rtd">RT D · Deactivate</button><p><strong data-i18n="inGunz">In GunZ:</strong> how much you lift before the keyboard stops recognizing the first tap as held.</p><p><strong data-i18n="official">Keyboard behavior:</strong> the upward distance that makes the keyboard report the active key as released.</p><a class="detail-button remember-position" href="research-notebook.html#stage-rtd">See how I tested RT D →</a></div>
+            <div class="mini-card"><h4><button type="button" class="term-link term-tech" data-term="actuation">Actuation</button></h4><p>How far you press from the top before the first tap registers. A shallow setting can pick up a resting finger.</p></div>
+            <div class="mini-card"><h4><button type="button" class="term-link term-d" data-term="rtd">RT D</button> · Release</h4><p>How far you lift from the deepest point before the keyboard lets go of the first tap while Rapid Trigger is active.</p></div>
+            <div class="mini-card"><h4><button type="button" class="term-link term-a" data-term="rta">RT A</button> · Activate</h4><p>How far you press down again after changing direction for the next tap while Rapid Trigger is active.</p></div>
           </div>
-          <p class="callout good"><strong>Tuning order:</strong> preserve a familiar first press with actuation, tune RT A until consecutive movement works, then tune RT D until the standing late-dash release clears cleanly.</p>
-          <p class="callout amber" data-i18n-html="distanceNotTime"><strong>These values are distances in millimeters, not timing values.</strong> A smaller distance can happen sooner under the same finger motion, but the real time still depends on your hand, keyboard scanning, game, and connection.</p>
+          <p class="callout amber"><strong>You can practice with a regular keyboard.</strong> Keep the same aim, dash and match drills. Skip the adjustable distances if your keyboard has fixed switch points.</p>
         </article>
-        <div class="gunz-path" aria-label="GunZ test path">
-          <article><b>01 · Actuation</b><strong>Preserve the familiar first press</strong><span>Test with Rapid Trigger OFF before changing the repeat cycle.</span><a class="detail-button path-action" href="#base" data-i18n="visitActuation">Visit Actuation →</a></article>
-          <article><b>02 · RT A</b><strong>Continue the movement</strong><span>Make the next dash or action repeat while moving alone.</span><a class="detail-button path-action" href="#rta" data-i18n="visitRta">Visit RT A →</a></article>
-          <article><b>03 · RT D</b><strong>Clean the late-dash release</strong><span>Clear the first tap without making held movement unstable.</span><a class="detail-button path-action" href="#rtd" data-i18n="visitRtd">Visit RT D →</a></article>
-          <article><b>04 · Validation</b><strong>Keep what still works</strong><span>Confirm the complete cycle in training, Clan War, and TDM.</span><a class="detail-button path-action" href="#test" data-i18n="visitValidation">Visit Validation →</a></article>
-        </div>
-        <p class="note" data-i18n-html="homeScope"><strong>I built this guide around Hall Effect keyboard tuning for GunZ.</strong> It helps you test actuation, RT A, and RT D without treating my values as a universal preset. My current GunZ settings and the full test record are in the Research Notebook.</p>
-        <p class="callout amber"><strong>What I tested:</strong> every saved setting, checkpoint, and movement result in this guide was tested only in FreeStyle GunZ. Steam GunZ has not been tested yet, so I do not claim that the same values are validated there.</p>
-        <aside class="next-callout"><div><span>Revision 2.7 personal configuration</span><h3>See the exact setup behind my current FGunz checkpoint.</h3><p>Open my keyboard, FreeStyle GunZ, mouse, sensitivity, and crosshair record without leaving the public tuning method behind.</p></div><div class="scope-actions"><a class="button primary" href="hanz-fgunz-settings.html">Open my FGunz settings</a><a class="button" href="hanz-archive-vault.html">Open my Archive Vault</a></div></aside>
       </div>
     </section>
 
-    <section class="chapter tracked-section" id="plain" data-page="02" data-title="One dash + key travel">
+    <section class="chapter tracked-section" id="aim" data-page="02" data-title="Standing aim">
       <div class="chapter-inner">
-        <header class="chapter-header"><span class="kicker">Page 02 · One dash and the key travel behind it</span><h2 data-i18n="plainTitle">Follow one dash from the first press to the second press.</h2><p data-i18n="plainIntro">Begin with the movement the player already knows. One dash uses a first press, a recognized release, and a second press. Actuation begins that cycle; Rapid Trigger changes what can happen after it.</p></header>
-        <div class="player-first">
-          <article class="gunz-layer"><span class="layer-label">What you do in GunZ</span><h3>Press one direction twice to create one dash.</h3><p>A dash back still needs its own double-tap. You still perform both taps yourself. Rapid Trigger only changes how far you need to lift and press the key between them.</p><div class="move-tags"><span>First tap</span><span>Release</span><span>Second tap</span><span>Dash</span></div></article>
-          <article class="technical-layer"><span class="layer-label">How the tuning order connects to the key cycle</span><h3>Preserve the first press, build the re-press, then clean the release.</h3><p>Actuation establishes the familiar first tap. RT A is tuned next so consecutive presses can continue. RT D is tuned after that to reduce the upward travel that clears the first tap. During the physical key motion, the RT D release still happens before the RT A re-press.</p></article>
-        </div>
-        <div class="merged-chapter-continuation" id="cycle">
-        <header class="subsection-header"><span class="layer-label">Continue with one directional double tap</span><h2 data-i18n="cycleTitle">See the key cycle behind one GunZ dash.</h2><p data-i18n="cycleIntro">This diagram follows one directional key through the two taps of a dash: first tap, release, second tap.</p></header>
+        <header class="chapter-header"><span class="kicker">Page 02 · Phase 1 · Training Room</span><h2 data-i18n="title1">Where does your shot land when you stand still?</h2><p data-i18n="intro1">Stand still, hide the HUD if you can and keep shooting at one moving player. Save the sensitivity that lets you stay on their chest. Restore your normal view.</p></header>
         <article class="panel stack-card">
-          <span class="layer-label">GunZ move first</span>
-          <h3>Press one direction once, release it, then press that same direction again.</h3>
-          <p class="section-bridge"><strong>Those two taps and the release between them must finish within a short input window.</strong> The OpenGunZ client source sets the full press, release, press sequence to 0.2 seconds, or 200 milliseconds. A private server can change its client code, so 200 ms is a documented GunZ-source reference, not a guaranteed measurement for every server.</p>
-          <p class="callout amber"><strong>Why Rapid Trigger matters inside that window:</strong> after the first tap, RT D can make the keyboard recognize the release with less upward key travel. Once you reverse the key, RT A can make the keyboard recognize the second tap with less downward travel. This reduces the physical distance your finger must cover. It does not increase GunZ's dash window.</p>
-          <div class="cycle">
-            <div><b>01</b><strong>First tap is recognized</strong><span>The directional key crosses its actuation point.</span></div>
-            <div><b>02</b><strong>The key remains held</strong><span>The keyboard keeps recognizing the key while you continue pressing.</span></div>
-            <div><b>03 · RT D</b><strong>First tap is released</strong><span>The key moves upward by the selected RT D distance, and the keyboard stops recognizing it as held.</span></div>
-            <div><b>04</b><strong>Key travel reverses</strong><span>Your finger stops lifting and starts pressing the same key again.</span></div>
-            <div><b>05 · RT A</b><strong>Second tap is recognized</strong><span>The same key moves down by the selected RT A distance.</span></div>
+          <h3>Set up one repeatable shot.</h3>
+          <ol class="steps">
+            <li><strong>Use one moving target.</strong> Ask one player to keep moving across your view in the Training Room. Pick a clear lane. Stay in one spot with your gun out and use the same weapon and distance for every pass.</li>
+            <li><strong>Save the view you play with.</strong> Write down your mouse DPI, sensitivity, vertical sensitivity, resolution, aspect ratio, field of view, camera distance and crosshair. Keep them fixed while you test one sensitivity at a time.</li>
+            <li><strong>Check your display controls.</strong> Turn on bullet effects and damage numbers if available. I use Alt+Z in FreeStyle GunZ to hide the heads-up display (HUD) and crosshair. Use your client’s shortcut or keep your normal view if it has no toggle. Check hit feedback again with the HUD on.</li>
+            <li><strong>Keep firing as the weapon allows.</strong> Follow the middle of the chest with the center of your screen. Track through each strafe. When the player reverses, flick back onto them and keep tracking. Reload when needed. Avoid waiting for an easy shot.</li>
+            <li><strong>Check both directions.</strong> Watch where the center of the screen is at the instant you fire. Repeat at the same distance going left and right. A short recording helps if you can’t tell whether you stopped short or went past them.</li>
+          </ol>
+        </article>
+        <article class="panel stack-card">
+          <h3>What keeps happening at the shot?</h3>
+          <div class="grid-3">
+            <div class="mini-card"><h4>I stop short.</h4><p>If you keep trailing a clear target in both directions and have to drag the mouse farther, try one small sensitivity increase. Repeat the same lane.</p></div>
+            <div class="mini-card"><h4>I go past them.</h4><p>If you keep crossing the target and correcting back, try one small decrease. Keep the speed of your flick as close as you can.</p></div>
+            <div class="mini-card"><h4>It changes from shot to shot.</h4><p>Keep the setting. Check whether you’re firing before you settle, losing the player against the background or fighting a different range. Repeat with a clear target.</p></div>
           </div>
-          <p class="callout" data-i18n-html="cycleRule"><strong>Plain rule:</strong> actuation sends the first tap, RT D controls how much you lift before the keyboard recognizes its release, and RT A controls how much you press again before the keyboard sends the second tap.</p>
-          <p class="reference-note"><strong>Timing source:</strong> <a href="https://github.com/TriForceX/OpenGunZ/blob/master/src/Gunz/ZGameInput.cpp#L31-L55" target="_blank" rel="noopener">OpenGunZ · ZGameInput.cpp, directional sequence and 0.2-second limit ↗</a></p>
+          <p class="callout amber"><strong>Check the hit, too.</strong> With the same gun and range, a series of 9-damage hits compared with hits in the 60s can be a reason to look closer. Spread, distance and how much of the player you can see affect damage. Use the visible shot placement to judge center mass.</p>
+          <p class="callout good"><strong>Save your standing aim.</strong> Restore your normal view and crosshair. Confirm you can track and flick with the crosshair back. Record the sensitivity and how often you stayed centered. Keep it fixed while you work on your movement.</p>
         </article>
-        </div>
+        <div class="hero-actions"><a class="button primary" href="#plain"><span data-i18n="nav2">First press + dash</span> →</a></div>
+      </div>
+    </section>
+
+    <section class="chapter tracked-section" id="plain" data-page="03" data-title="First press + dash">
+      <div class="chapter-inner">
+        <header class="chapter-header"><span class="kicker">Page 03 · Phase 2 · Movement without aiming</span><h2 data-i18n="title2">Can you dash twice on purpose?</h2><p data-i18n="intro2">Check the first press with Rapid Trigger off. Then turn it on and find the longest re-press you can repeat comfortably. Start the release test at 0.55 mm.</p></header>
         <article class="panel stack-card">
-          <span class="layer-label" data-i18n="readerQuestionLabel">Common player question</span>
-          <h3 data-i18n="readerQuestionTitle">Why do I keep tumbling even though I know the move?</h3>
-          <p data-i18n="readerQuestionCause">Knowing the movement does not guarantee that every press is released and recognized cleanly. If the keyboard still recognizes the first tap as held when you begin the second tap, GunZ may not receive the input sequence you intended.</p>
-          <p data-i18n="readerQuestionRole">Rapid Trigger reduces the key travel needed between those inputs. It does not perform the movement for you or prove that every mistake comes from the keyboard. It gives you shorter, adjustable release and re-press distances to test.</p>
-          <p class="callout good" data-i18n-html="readerQuestionTest"><strong>Keep your familiar GunZ settings, binds, mouse, and movement unchanged at first.</strong> The goal is to make the way you already play cleaner and more repeatable, not to relearn everything at once.</p>
+          <h3>Learn one dash before chaining two.</h3>
+          <ol class="steps">
+            <li><strong>Check your bindings.</strong> Find forward, back, left, right, jump, attack, sword, gun and reload. Practice switching from sword to gun and back without looking down. Leave your mouse settings alone.</li>
+            <li><strong>Take one step with your sword out.</strong> On flat ground, hold left, then let go. Now tap left, release and quickly tap left again. Look for a burst of movement. Repeat to the right. With a gun out, the same double tap can give you a tumble instead.</li>
+            <li><strong>Link an out-and-back.</strong> Dash toward a mark, give yourself time to finish, then dash back. Repeat from the other side. If you only walk, slow down enough to feel the release, then bring the two taps closer together.</li>
+          </ol>
+          <p class="callout"><strong>Why the timing matters.</strong> The <a href="https://github.com/TriForceX/OpenGunZ/blob/master/src/Gunz/ZGameInput.cpp#L31-L55" target="_blank" rel="noopener">OpenGunZ input example ↗</a> uses 0.20 seconds (200 ms) for a direction sequence. That code illustrates a timing limit. The timing on your server may differ. Millimeters measure key travel. They don’t extend the game’s window.</p>
         </article>
-        <article class="panel stack-card transition-example" id="mechanical-to-he">
-          <div class="card-title-row"><div><span class="layer-label">Mechanical-to-Hall Effect actuation comparison</span><h3>Compare the same 2.00 mm actuation and 4.00 mm travel.</h3></div></div>
-          <p class="transition-intro"><strong>Cherry MX Red comes first because it supplies the familiar fixed reference.</strong> The Hall Effect side uses a Wooting-compatible Lekker V2 L60, a medium linear 40 to 60 gf switch with the same 4.00 mm total travel. Its actuation is set to 2.00 mm for this comparison. The switches do not have identical force curves or reset behavior; the shared values isolate where the first input begins.</p>
+        <article class="panel stack-card" id="base">
+          <h3>Find a first press you can trust.</h3>
+          <p>Save your profile. Turn Rapid Trigger off. If you know your old keyboard’s <button type="button" class="term-link term-tech" data-term="actuation">actuation</button> point, start there. Otherwise keep the setting that feels familiar. Leave other input features alone and use normal single-key presses.</p>
+          <div class="grid-2">
+            <div class="mini-card"><h4>In GunZ</h4><p>Try a single step, a held direction and a double tap on each movement key. Dash from one spawn to the other on Town or another familiar map. Check for unintended steps when you rest a finger.</p></div>
+            <div class="mini-card"><h4>Away from the game</h4><p>Type a few sentences at your normal pace. If you want one profile for both, keep a first press that works for both. If you use separate profiles, label the one you’re testing.</p></div>
+          </div>
+          <p class="callout good"><strong>Change actuation only if the first press keeps failing.</strong> Go slightly deeper if resting pressure sends a tap. Go slightly shallower if deliberate first presses repeatedly fail to register. Retest both tasks after each change. Save the depth and your switch’s full travel before enabling Rapid Trigger.</p>
+        </article>
+        <article class="panel stack-card">
+          <h3>Compare the same first press on two switches.</h3>
+          <p class="transition-intro">Both examples start at 0.00 mm and bottom out at 4.00 mm. Matching the first press gives you a familiar starting point. The spring feel and reset can still differ.</p>
           <div class="transition-columns">
-            <section class="travel-card mechanical-travel"><span class="travel-label">CHERRY MX RED · MECHANICAL</span><h4>Ducky One 2 · fixed first-press point</h4><div class="value-line"><b>2.00 mm actuation</b><span>4.00 mm total travel</span></div><ol class="travel-sequence"><li><b>Begin at 0.00 mm:</b> the key is fully released and OFF.</li><li><b>Press to 2.00 mm:</b> the fixed mechanical contact sends the first input.</li><li><b>Continue to 4.00 mm:</b> the key bottoms out and remains ON.</li><li><b>Lift back through its fixed reset behavior:</b> the switch turns OFF before another press can be recognized.</li><li><b>Press through 2.00 mm again:</b> the next input turns ON at the same fixed point.</li></ol><p><strong>What is fixed:</strong> the switch construction determines where the input actuates and resets. Software does not move the Cherry MX Red contact point.</p></section>
-            <section class="travel-card he-travel"><span class="travel-label">LEKKER V2 L60 · HALL EFFECT</span><h4>Wooting-compatible · configured to the same first press</h4><div class="value-line"><b>2.00 mm actuation</b><span>4.00 mm total travel</span></div><ol class="travel-sequence"><li><b>Begin at 0.00 mm:</b> the key is fully released and OFF.</li><li><b>Press to the configured 2.00 mm point:</b> the keyboard sends the first input at the familiar depth.</li><li><b>Continue to 4.00 mm:</b> the key bottoms out and remains ON.</li><li><b>With Rapid Trigger OFF, lift through the configured actuation boundary:</b> the keyboard recognizes the release.</li><li><b>Press through 2.00 mm again:</b> the next input turns ON at the same configured point.</li></ol><p><strong>What becomes adjustable:</strong> the Hall sensor continuously measures key position, so software can move the actuation point without changing the physical switch.</p></section>
+            <section class="travel-card mechanical-travel"><span class="travel-label">Cherry MX Red · Mechanical</span><h4>Ducky One 2 with a fixed contact</h4><div class="value-line"><b>2.00 mm actuation</b><span>4.00 mm travel</span></div>
+              <ol class="travel-sequence"><li>Press to 2.00 mm to send the first tap. Continue to the bottom.</li><li>Lift far enough for the contact to reset. The exact reset point depends on the switch.</li><li>Press through the contact again to send the next tap.</li></ol>
+            </section>
+            <section class="travel-card he-travel"><span class="travel-label">Lekker V2 L60 · Hall Effect</span><h4>Wooting with an adjustable first press</h4><div class="value-line"><b>2.00 mm actuation</b><span>4.00 mm travel</span></div>
+              <ol class="travel-sequence"><li>Set the first tap to 2.00 mm and press to the bottom.</li><li>With Rapid Trigger off, lift through the reset point and press to 2.00 mm again.</li><li>With Rapid Trigger on, you can release and press again deeper in the stroke. The first press from rest still starts at 2.00 mm.</li></ol>
+            </section>
           </div>
-          <p class="note warning"><strong>Same values do not mean identical switches.</strong> This comparison matches actuation depth and total travel so the first press is easy to understand. Spring force, force curve, housing, calibration, reset behavior, and bottom-out feel can still differ.</p>
-          <p class="callout good"><strong>Actuation is the first-press anchor.</strong> Rapid Trigger will later shorten the release and re-press cycle, but the player can keep the familiar 2.00 mm first press until testing shows a reason to change it.</p>
+          <div class="hero-actions"><a class="button" href="rapid-trigger-cycle-tester.html?v=2.8.0&amp;mode=transition" target="_blank" rel="noopener">Compare both key cycles ↗</a></div>
         </article>
-        <aside class="next-callout"><div><span>End of the key-travel explanation</span><h3>Choose one familiar actuation point next.</h3><p>Use the comparison tool to watch both switches move, or continue into the practical GunZ and typing test.</p></div><div class="next-callout-actions"><a class="button primary" href="#base">Continue to actuation →</a><a class="button" href="rapid-trigger-cycle-tester.html?v=2.7.1&amp;mode=transition" target="_blank" rel="noopener">Compare both key travels ↗</a></div></aside>
+        <article class="panel stack-card">
+          <h3>Follow the key through a double tap.</h3>
+          <p>Enable <button type="button" class="term-link term-tech" data-term="rapid-trigger">Rapid Trigger</button> and <button type="button" class="term-link term-tech" data-term="split">split sensitivity</button> on the keys you’re testing. Use standard mode for this example. Keep <button type="button" class="term-link term-tech" data-term="continuous">Continuous Rapid Trigger</button> off so you can tell when you’ve lifted past actuation.</p>
+          <div class="cycle">
+            <div><b>01</b><strong>First press</strong><span>Press through actuation. The key turns on.</span></div>
+            <div><b>02</b><strong>Hold</strong><span>You keep pressing. The lowest position you reach becomes the reference for release.</span></div>
+            <div><b>03 · RT D</b><strong>Lift</strong><span>Lift by the release distance. The key turns off.</span></div>
+            <div><b>04</b><strong>Turn</strong><span>You can keep lifting. The point where you start down again sets the start of the next press.</span></div>
+            <div><b>05 · RT A</b><strong>Press again</strong><span>Travel down by the Activate distance while Rapid Trigger is still active. The next tap turns on.</span></div>
+          </div>
+          <p class="callout amber"><strong>If you lift above actuation in standard mode,</strong> the next press starts at actuation again. A full lift can give you two good taps without ever testing the re-press distance.</p>
+        </article>
+        <article class="panel stack-card" id="initial">
+          <h3>How far can you press again?</h3>
+          <p>I start with a long <button type="button" class="term-link term-a" data-term="rta">RT A</button> and set <button type="button" class="term-link term-d" data-term="rtd">RT D</button> to 0.55 mm. This gives me room to work on the release before I speed up the next tap. These are starting choices for this drill. Check which values your software accepts. If less than 0.55 mm is available below actuation, choose a supported RT D that fits. Otherwise the key can cross back above actuation before you finish the lift.</p>
+          <ol class="steps">
+            <li><strong>Measure the remaining travel.</strong> I’m using 3.30 mm of travel for this Gateron Magnetic Jade example and 1.50 mm for actuation. That leaves 3.30 − 1.50 = 1.80 mm below actuation. Check your own switch and calibration.</li>
+            <li><strong>Leave 0.10 mm of room.</strong> My first RT A trial is 1.80 − 0.10 = 1.70 mm. If your remaining travel is 0.10 mm or less, skip the formula. If the result falls outside the supported range, use a shorter supported distance that fits or stay with the fixed reset.</li>
+            <li><strong>Check your actual lift.</strong> From 3.30 mm, a 0.55 mm lift releases at 2.75 mm. Turning down there leaves only 0.55 mm. You need to keep lifting. Turn at 1.55 mm and a 1.70 mm re-press lands at 3.25 mm.</li>
+            <li><strong>Find a repeatable double tap.</strong> For that long re-press, the turn has to be near 1.50 to 1.60 mm while standard Rapid Trigger is active. If you turn at 1.80 mm, you’d need 3.50 mm. The switch stops at 3.30 mm. Shorten RT A one supported step at a time until you can repeat both taps naturally.</li>
+          </ol>
+          <div class="hero-actions"><a class="button" target="_blank" rel="noopener" href="rapid-trigger-cycle-tester.html?v=2.8.0&amp;mode=practice">Try the 1.50 mm example ↗</a></div>
+          <p class="callout good"><strong>Keep the longest RT A you can repeat.</strong> Confirm the release first. A finger that never lifts enough to release can’t start a second tap. Save your actuation, full travel, RT A, RT D and mode. Keep RT A fixed for the next drill.</p>
+        </article>
+        <div class="hero-actions"><a class="button primary" href="#rtd"><span data-i18n="nav3">Slash shot + RT D</span> →</a></div>
       </div>
     </section>
 
-    <section class="chapter tracked-section" id="base" data-page="03" data-title="Tune actuation">
+    <section class="chapter tracked-section" id="rtd" data-page="04" data-title="Slash shot + RT D">
       <div class="chapter-inner">
-        <header class="chapter-header"><span class="kicker">Page 03 · Establish one familiar first press</span><h2 data-i18n="baseTitle">Choose one actuation point for GunZ and everyday typing.</h2><p data-i18n="baseIntro">Begin from a switch or actuation value the player already knows. Test with Rapid Trigger OFF, adjust only when a repeated problem appears, and keep one profile that works everywhere.</p></header>
-        <article class="panel stack-card"><div class="card-title-row"><h3>Build from the keyboard the player already knows.</h3><a class="detail-button remember-position" href="research-notebook.html#stage-actuation">Read why I changed actuation →</a></div><ul class="brief-list"><li><strong>If the previous switch is known, begin near its documented actuation depth.</strong> A Cherry MX Red reference begins at a nominal 2.00 mm first press.</li><li><strong>If the previous value is unknown, begin from the current comfortable profile.</strong> Do not force a new shallow value before learning how the player already presses.</li><li><strong>Mimic the familiar first press, not the entire old switch.</strong> Spring force, bottom-out, reset behavior, calibration, and key feel can still differ.</li><li><strong>Keep the GunZ setup fixed.</strong> Do not change keys, sensitivity, resolution, FOV, camera distance, crosshair, or client while establishing the keyboard baseline.</li></ul><p class="callout good"><strong>The first goal is familiarity.</strong> Rapid Trigger should be introduced as a repeat-cycle feature, not as a reason to relearn the first press.</p></article>
-        <article class="panel stack-card"><div class="card-title-row"><h3>Test actuation with Rapid Trigger OFF.</h3><a class="detail-button remember-position" href="research-notebook.html#stage-standstill">Read my first movement check →</a></div><ol class="steps"><li><strong>Start from a clean Hall Effect profile and save a copy.</strong> Use only actuation for this pass. Leave Rapid Trigger, SOCD, DKS, Mod Tap, and analog movement OFF.</li><li><strong>Test the first press from a fully released key.</strong> Perform one familiar dash or action from rest. Repeat it enough times to separate one mistake from a repeated problem.</li><li><strong>Test the complete RT-OFF keyboard behavior in GunZ.</strong> Use one repeatable route, such as moving from one Town spawn toward the other with natural double taps. This checks familiarity with the full fixed press-and-release cycle; it does not claim actuation caused every result.</li><li><strong>Type normally for several minutes.</strong> Use the same posture and pressure you use every day. Watch for accidental letters, repeated letters, missed presses, or the need to type more carefully.</li><li><strong>If the first press repeatedly feels too deep or late, lower actuation by 0.10 mm and repeat both tests.</strong> If resting pressure creates inputs, raise actuation by 0.10 mm.</li><li><strong>Stop when the same value feels familiar and intentional in GunZ and normal typing.</strong> Save that actuation value before enabling Rapid Trigger.</li></ol><p class="callout good"><strong>Actuation passes when:</strong> the player starts movement naturally, clears the RT-OFF route with familiar double taps, and types normally without accidental or missed inputs.</p></article>
-        <article class="panel stack-card"><h3>Keep one profile as the goal.</h3><div class="grid-2"><div><h4>GunZ pass</h4><ul class="brief-list"><li>The first press begins when intended from a fully released key.</li><li>The player can cross the same route without changing hand posture.</li><li>The result repeats across more than one short set.</li></ul></div><div><h4>Typing pass</h4><ul class="brief-list"><li>Normal typing does not create accidental or repeated letters.</li><li>Expected letters do not require extra pressure.</li><li>The player does not need a separate typing actuation value.</li></ul></div></div><p class="note warning"><strong>If either side fails, the actuation point is not finished.</strong> This method aims for one everyday profile that can type normally and play GunZ before Rapid Trigger is added.</p></article>
-        <article class="panel stack-card"><h3>Keep the saved actuation when Rapid Trigger turns ON.</h3><p><strong>With Rapid Trigger OFF:</strong> actuation sets the first press, and the keyboard uses its fixed release behavior before another press can register.</p><p><strong>With Rapid Trigger ON:</strong> the saved actuation still sets the first press from a fully released key. After that first press, RT D controls the release and RT A controls the next press after the key reverses direction.</p><p>Work only with actuation, RT A, and RT D. Keep actuation fixed, tune RT A for consecutive movement, then tune RT D for the release.</p><p class="callout" data-i18n-html="keepPlayingBase"><strong>Do not relearn everything at once.</strong> Keep the playing base you already have and change only the keyboard value connected to the repeated input problem.</p></article>
-        <aside class="next-callout"><div><span>End of the actuation pass</span><h3>Keep this value fixed and tune RT A next.</h3><p>The first press now works in GunZ and normal typing. Rapid Trigger can be introduced without replacing that familiar actuation point.</p></div><a class="button primary" href="#rta">Continue to RT A →</a></aside>
+        <header class="chapter-header"><span class="kicker">Page 04 · Phase 2 · Release timing</span><h2 data-i18n="title3">Can you keep a slash shot going?</h2><p data-i18n="intro3">Ignore aim for now. Finish each dash, then try cutting it short. If the first tap stays held, lower RT D by 0.10 mm. If the pace gets away from you, raise it by 0.05 mm.</p></header>
+        <article class="panel stack-card">
+          <h3>Learn the slash shot one piece at a time.</h3>
+          <p>Use a flat lane with room to go both ways. Keep the same weapon and bindings. Hide the HUD again if you can so you can watch your character. Leave aiming out of this drill.</p>
+          <ol class="steps">
+            <li><strong>Start with the sword.</strong> Jump and double tap a direction with your sword out. Let the dash carry you. Land with your sword ready and repeat the other way.</li>
+            <li><strong>Add the slash and shot.</strong> Jump, dash, then slash. Hold attack as you switch to the gun so it fires when ready. Release attack and switch back to the sword. If the shot never comes out, practice just the slash, swap and shot before adding the dash.</li>
+            <li><strong>Use the full dash first.</strong> Give the dash room to finish before you slash. Link left and right slash shots into one continuous rhythm. Check that you get the shot and the sword back every time.</li>
+            <li><strong>Cut the dash short.</strong> Start the slash earlier in the dash and keep the same weapon order. Compare your landing spot with the full dash. A shorter dash gives you less time to get the next input right.</li>
+          </ol>
+          <p class="callout amber"><strong>If you’re still learning the swap,</strong> practice it at a pace you can repeat. A gun that’s still out on the next double tap can turn your dash into a tumble. Check the weapon first.</p>
+        </article>
+        <article class="panel stack-card">
+          <h3>Listen for the return, then watch your feet.</h3>
+          <p>For a late dash, start with a jump and a sword dash to one side. Slash, switch to your gun and shoot. Bring the sword back and try to dash the other way just before landing. Learn the return on its own before linking the next jump.</p>
+          <p>In my cleanest returns I can see the change of direction with little or no second dash sound. Sometimes I hear the dash before I see it. I use that as a cue to watch the next few attempts. A loud return, a tumble or a missing dash alone can’t tell you if the keyboard released early or late.</p>
+          <div class="grid-2">
+            <div class="mini-card"><h4>Check the move</h4><p>Repeat with the sword out the whole time. If that works, add the shot and sword swap back. Check when you land and which weapon is out at the second tap.</p></div>
+            <div class="mini-card"><h4>Check the release</h4><p>Repeat the double tap in your keyboard’s input display if it shows press and release. Look for on, off, on. If a little more lift consistently restores the missing off event, test RT D.</p></div>
+          </div>
+        </article>
+        <article class="panel stack-card">
+          <h3>Change the lift. Keep the re-press the same.</h3>
+          <ol class="steps">
+            <li><strong>Start at 0.55 mm RT D if supported.</strong> Keep the workable RT A you found on the double tap. Repeat the full slash shot, the cut and the return. If they’re already clean and a held direction stays on, keep this setting.</li>
+            <li><strong>If the first tap keeps holding, reduce RT D by 0.10 mm.</strong> Try 0.55 to 0.45 mm. You need less lift to let go. Repeat the same sequence before taking another step. Stop at the first clean return you can keep repeating.</li>
+            <li><strong>If the pace gets away from you, add 0.05 mm.</strong> From 0.45, try 0.50 mm. Recheck held directions, turns and the silent return each time. If the key releases under resting pressure, give it more room. Stay within your software’s range.</li>
+          </ol>
+          <p class="callout good"><strong>Save the movement you can control.</strong> Record the exact RT A and RT D, your repeatable move and what still fails. If changing RT D made the return worse, load the last clean setup. Restore your HUD and crosshair before aiming.</p>
+        </article>
+        <div class="hero-actions"><a class="button primary" href="#rta"><span data-i18n="nav4">Aim in motion + RT A</span> →</a></div>
       </div>
     </section>
 
-    <section class="chapter tracked-section" id="rta" data-page="04" data-title="Tune RT A">
+    <section class="chapter tracked-section" id="rta" data-page="05" data-title="Aim in motion + RT A">
       <div class="chapter-inner">
-        <header class="chapter-header"><span class="kicker">Page 04 · Build the next press</span><h2 data-i18n="rtaTitlePage">Tune RT A until consecutive movement works naturally.</h2><p data-i18n="rtaIntro">RT A controls how far the player presses down after reversing before the keyboard recognizes the next tap. Tune it while actuation stays saved and RT D remains at a stable starting value.</p></header>
-        <article class="panel stack-card" id="tradeoffs"><div class="card-title-row"><h3><button class="term-link term-a" type="button" data-term="rta">RT A</button> controls when the keyboard recognizes the next tap.</h3><a class="detail-button remember-position" href="research-notebook.html#stage-rta">Read my full RT A test →</a></div><p><strong>Lower RT A means less downward key travel is needed after you reverse the key and press it again.</strong></p><div class="grid-2"><div><h4>What can improve</h4><ul class="check-list"><li>The second tap or later repeated tap can be recognized with less downward travel.</li><li>Repeated movement can continue with less finger motion.</li><li>The next dash can stay closer to the firing moment you expect during slash shot.</li><li>Movement can feel cleaner when the keyboard keeps up with your intended rhythm.</li></ul></div><div><h4>What can go wrong</h4><ul class="check-list"><li>If RT A is too low, a small bounce or unplanned re-press can create an early repeat.</li><li>If RT A is too high, the next dash can arrive after the firing moment you expected.</li><li>A faster movement rhythm can feel wrong if your aim has not adjusted to it.</li><li>A value that works in training can still fail when an opponent changes your pace and attention.</li></ul></div></div><p class="note warning"><strong>The smallest number is not the goal.</strong> Keep the least re-press travel that remains intentional and repeatable.</p></article>
-        <article class="panel stack-card"><div class="card-title-row"><h3>Save actuation and hold RT D steady.</h3><a class="detail-button remember-position" href="research-notebook.html#stage-solo">Read my first RT A pass →</a></div><ul class="brief-list"><li><strong>Start here:</strong> actuation already gives the player a familiar and intentional first press.</li><li><strong>Enable Rapid Trigger.</strong> Keep RT D at a stable starting value that already allows the key to release. Do not begin from the smallest RT D value.</li><li><strong>Change RT A only.</strong> Leave actuation, RT D, mouse sensitivity, and every GunZ setting unchanged.</li><li><strong>My documented starting example:</strong> I kept RT D at 0.55 mm while lowering RT A from 1.50 mm to 0.60 mm for consecutive movement.</li></ul><p class="callout good"><strong>The value is personal; the control rule is reusable.</strong> Preserve the known first press and release setting while judging only the re-press.</p></article>
-        <article class="panel stack-card"><div class="card-title-row"><h3>Change only RT A and repeat the same movement chain.</h3><a class="detail-button remember-position" href="research-notebook.html#stage-solo">Read the solo-movement stage →</a></div><ol class="steps"><li><strong>Use one familiar movement chain while alone.</strong> Repeat slash shot or another sequence the player can already perform without thinking about the keys.</li><li><strong>Confirm the key still releases at the starting RT D value.</strong> If the first tap remains held, pause the RT A test and correct the release problem. RT A does not replace RT D.</li><li><strong>Watch the second and later repeated presses.</strong> One successful move from standstill is not enough. The movement must continue across several inputs.</li><li><strong>If the next press repeatedly arrives late or cannot register before bottom-out, lower RT A by 0.05 mm.</strong> Repeat the same chain with every other setting unchanged.</li><li><strong>If an extra or early repeat appears, raise RT A by 0.05 to 0.10 mm.</strong> The re-press has become too sensitive for the player's finger motion.</li><li><strong>Stop at the first repeatable re-press.</strong> Do not keep lowering RT A just because the keyboard allows it.</li></ol><p class="callout good"><strong>You are ready for RT D when:</strong> the movement chain continues while alone, each next press feels intentional, and no extra repeat appears.</p></article>
-        <article class="panel stack-card"><div class="card-title-row"><h3>What happened in my first RT A pass.</h3><a class="detail-button remember-position" href="research-notebook.html#stage-solo">See the recorded result →</a></div><ul class="brief-list"><li>At 1.50 mm RT A and 0.55 mm RT D, I could perform one selected move from standstill, but the next inputs were difficult to continue.</li><li>I kept RT D at 0.55 mm and lowered RT A to 0.60 mm.</li><li>Consecutive moves and actions then worked while I was alone in the Training Room.</li><li>This pass did not yet include an enemy, crosshair tracking, or firing rhythm.</li><li>I carried the 0.60 mm RT A result into the RT D release test instead of changing both values together.</li></ul></article>
-        <article class="panel stack-card"><h3>What to watch while tuning RT A.</h3><div class="grid-2"><div><h4>Watch for</h4><ul class="brief-list"><li>The second and later presses continue without bottoming out unregistered.</li><li>The movement chain remains fluent across more than one short set.</li><li>Each repeated press still feels deliberate.</li><li>The starting RT D value continues to release the key reliably enough for this pass.</li></ul></div><div><h4>Avoid</h4><ul class="brief-list"><li><strong>Do not choose the smallest number.</strong> Stop at the first value that makes consecutive movement repeatable.</li><li>Do not use RT A to solve a first-press or release problem.</li><li>If an early repeat appears, raise RT A and test again.</li><li>Do not add an enemy or change sensitivity until the solo movement chain works.</li></ul></div></div></article>
+        <header class="chapter-header"><span class="kicker">Page 05 · Phase 3 · Movement with aim</span><h2 data-i18n="title4">Can you keep up with your aim?</h2><p data-i18n="intro4">Bring the crosshair back. After five minutes, compare your shots with standing aim. If the release is clean but the next tap keeps coming late and you fall short, lower RT A by 0.10 mm. Recheck RT D.</p></header>
+        <article class="panel stack-card">
+          <h3>Give yourself the same shot you had standing still.</h3>
+          <ol class="steps">
+            <li><strong>Bring back the same target.</strong> Use the same weapon, distance and moving partner. Take a short standing pass first. If you can’t repeat your original aim today, check your view and retest before touching the keyboard.</li>
+            <li><strong>Add one move.</strong> Track the chest while you slash shot left and right. Use one rhythm until you know where the first shot lands and whether the next dash keeps the player in view.</li>
+            <li><strong>Keep it going for about five minutes.</strong> Compare your first few chains with your last few. A long re-press can take more effort to repeat over time. Watch the center of your crosshair when the gun fires, especially as you change direction. Take a break if your hand gets uncomfortable.</li>
+          </ol>
+          <p class="callout amber"><strong>Watch the second shot.</strong> If the first shot is centered but the next one trails the target, check whether your character was still waiting for the next dash. If you dashed on time, look at your mouse correction and weapon timing first.</p>
+        </article>
+        <article class="panel stack-card">
+          <h3>Which part of the chain changes your shot?</h3>
+          <div class="grid-3">
+            <div class="mini-card"><h4>Slash shot and half step</h4><p>For a half step, jump, dash and hold attack through the slash. As you switch to the gun, double tap back immediately, before the shot. If you tumble, try starting the return earlier in the swap.</p></div>
+            <div class="mini-card"><h4>Late dash</h4><p>Shoot first and return with your sword before landing. Compare the same opening with and without the return. If you lose the target only on the return, check the release and the swap.</p></div>
+            <div class="mini-card"><h4>PPQ, J-tap or GDHS</h4><p>If you already use a longer chain, pick just one. Repeat the opening two shots. Add one action at a time until the miss returns. Reverse direction and check whether the same input fails.</p></div>
+          </div>
+        </article>
+        <article class="panel stack-card">
+          <h3>Tune RT A against a repeated miss.</h3>
+          <ol class="steps">
+            <li><strong>A clean release, a late tap and a short shot.</strong> When all three repeat, lower RT A by 0.10 mm for one test. From 1.70 mm, try 1.60 mm. You need less downward travel to start the next tap. Repeat the same five-minute drill.</li>
+            <li><strong>The next tap comes early and you move past the shot.</strong> If that started after your change, restore the previous RT A. If it already happened before the change, try one small increase that still fits your available travel. Check the double tap again.</li>
+            <li><strong>The whole chain feels too fast.</strong> Keep your new RT A steady and recheck the release separately. A shorter re-press with a short release can make the next dash feel almost immediate. Try adding 0.05 mm to RT D if you keep losing control between moves.</li>
+            <li><strong>The miss also happens standing still.</strong> Return to your saved aim test. If the dash and release are on time, keep the keyboard steady. Check your aim, target visibility and shot timing before trying another RT change.</li>
+          </ol>
+          <p class="callout good"><strong>Recheck both directions.</strong> Run the no-aim return and a held direction after every RT A change. If you change RT D, repeat the aimed chain before keeping either setting. Use the closest supported step and write down what you actually set.</p>
+        </article>
+        <article class="panel stack-card" id="transitions">
+          <h3>Can you land the first two shots without a warm-up dash?</h3>
+          <p>Two linked slash shots are enough for this test. Walk and take an occasional shot. Have your partner change direction or come around cover. Go straight into the aimed chain as soon as you have a clear shot. Go back to walking between tries so you have to find that timing again.</p>
+          <p>Count one clean transition when the move starts on cue and both opening shots land on the intended player. Count a late start, a broken dash or either shot missing as a failed attempt. Alternate sides and keep a tally over ten starts.</p>
+          <p class="callout good"><strong>My Training Room goal is 9 out of 10.</strong> Save the score, which shot missed and your working profile. If you’re short of nine, isolate the part that failed most often and repeat. A clean set here gives you something to compare in a match.</p>
+        </article>
+        <article class="panel" id="practice" hidden>
+          <div class="drill-header">
+            <div><span class="kicker">Training Room · Two-shot drill</span>
+              <h3>Score ten starts.</h3></div>
+            <div class="drill-score" aria-hidden="true"><b id="cleanCount">0</b> / 10 <small>clean</small></div>
+          </div>
+          <p>Choose one result per start. Record the first thing that went wrong. A check means both shots hit, 1 or 2 marks the first miss and × means the move broke.</p>
+          <ol class="attempts" id="attempts" aria-label="Attempts in order"></ol>
+          <p role="status" id="drillStatus" aria-atomic="true">Start 1 of 10. Walk, pick up your target and take two shots.</p>
+          <div class="drill-inputs" role="group" aria-label="Log one start">
+            <button class="button primary" type="button" data-attempt="Both hit">Both hit</button>
+            <button class="button" type="button" data-attempt="Missed first">Missed first</button>
+            <button class="button" type="button" data-attempt="Missed second">Missed second</button>
+            <button class="button" type="button" data-attempt="Move broke">Move broke</button>
+          </div>
+          <div class="drill-tools">
+            <button type="button" id="undoAttempt" disabled>Undo last</button>
+            <button type="button" id="saveSet" aria-expanded="false" aria-controls="scoreNotes" disabled>Show notes</button>
+            <button type="button" id="resetSet" disabled>Start over</button>
+            <span>Copy your notes before reloading. Scores stay in this tab.</span>
+          </div>
+          <div id="scoreNotes" hidden>
+            <label for="scoreSheet">Your results</label>
+            <p id="copyHelp">Copy the selected text into your own notes. Fill in your settings there.</p>
+            <textarea id="scoreSheet" rows="10" readonly aria-describedby="copyHelp"></textarea>
+            <button type="button" class="button" id="selectScore">Select all text</button>
+          </div>
+        </article>
+        <div class="hero-actions"><a class="button primary" href="#test"><span data-i18n="nav5">Clan War + TDM</span> →</a></div>
       </div>
     </section>
 
-    <section class="chapter tracked-section" id="rtd" data-page="05" data-title="RT D + cycle recheck">
+    <section class="chapter tracked-section" id="test" data-page="06" data-title="Clan War + TDM">
       <div class="chapter-inner">
-        <header class="chapter-header"><span class="kicker">Page 05 · Clean the release, then recheck the complete cycle</span><h2 data-i18n="rtdTitlePage">If the return dash is not silent, test RT D.</h2><p data-i18n="rtdIntro">RT D controls how much the player lifts before the keyboard lets go of the first tap. Tune it after RT A has already produced consecutive movement, then recheck both directions of the cycle.</p></header>
-        <article class="panel stack-card"><div class="card-title-row"><h3><button class="term-link term-d" type="button" data-term="rtd">RT D</button> controls when the keyboard recognizes the release.</h3><a class="detail-button remember-position" href="research-notebook.html#stage-rtd">Read my full RT D test →</a></div><p><strong>Lower RT D means less upward key travel is needed before the first tap is no longer recognized as held.</strong></p><div class="grid-2"><div><h4>What can improve</h4><ul class="check-list"><li>The first tap can reset with less lift.</li><li>You can begin the second tap sooner under the same finger motion.</li><li>The double-tap can be easier to complete inside GunZ's dash window.</li><li>Late-dash returns can feel cleaner and become easier to repeat.</li></ul></div><div><h4>What can go wrong</h4><ul class="check-list"><li>If RT D is too low, a tiny pressure change can release a direction you meant to hold.</li><li>If RT D is too high, the keyboard may still recognize the first tap as held when you begin the second tap.</li><li>A value that clears one dash can still fail during a longer movement chain.</li><li>One missed dash does not prove RT D is the cause. Change it only when the same release problem repeats.</li></ul></div></div><p class="callout amber"><strong>Example, not a preset:</strong> 0.10 mm RT D requires very little upward travel, but it also leaves very little room for finger bounce or natural pressure changes. If a held direction releases accidentally, raise RT D and test again.</p></article>
-        <article class="panel stack-card"><div class="card-title-row"><h3>Carry the saved actuation and RT A result into this pass.</h3><a class="detail-button remember-position" href="research-notebook.html#stage-rtd">Read my first RT D pass →</a></div><ul class="brief-list"><li><strong>Start here:</strong> actuation already feels familiar and RT A already supports consecutive movement.</li><li><strong>Save those values before continuing.</strong> RT D is the only setting that changes during the release pass.</li><li><strong>My recorded first pass:</strong> I carried 0.60 mm RT A forward and lowered RT D from 0.55 mm to 0.45 mm, then 0.40 mm.</li><li><strong>Keep the same move and environment.</strong> Do not add an enemy or change sensitivity while isolating the standing late-dash release.</li></ul><p class="callout good"><strong>This is the next stage, not a new starting preset.</strong> Carry forward the actuation and RT A values that already passed for the player's own movement.</p></article>
-        <article class="panel stack-card"><div class="card-title-row"><h3>Change only RT D and repeat the same late dash.</h3><a class="detail-button remember-position" href="research-notebook.html#stage-rtd">Read the standing late-dash test →</a></div><ol class="steps"><li><strong>Leave actuation and RT A alone.</strong> Changing more than one value makes it harder to tell what cleaned the release.</li><li><strong>Use a late-dash return from standstill.</strong> Dash one direction, then late dash back. Treat each dash as its own two-press input.</li><li><strong>Confirm the opening dash is normal.</strong> Use familiar movement such as slash shot or half step before judging the return.</li><li><strong>Listen for the return dash.</strong> If it repeatedly fails to stay silent, the keyboard may still recognize the first tap as held when the second tap begins.</li><li><strong>Lower RT D by 0.05 to 0.10 mm.</strong> Less lift will be required before the keyboard recognizes the release. Repeat the exact same late dash.</li><li><strong>If held movement cuts off from tiny finger motion, raise RT D one step.</strong> The release has become too sensitive.</li><li><strong>Stop at the first repeatable release.</strong> Do not keep lowering RT D just because the keyboard allows it.</li></ol><p class="callout good"><strong>RT D passes when:</strong> the opening dash remains normal, the return becomes silent and repeatable, and held movement does not end from small pressure changes.</p></article>
-        <article class="panel stack-card"><div class="card-title-row"><h3>Recheck RT A after RT D changes the release.</h3><a class="detail-button remember-position" href="research-notebook.html#stage-rta">Read the enemy-and-aim stage →</a></div><p>Lower RT D lets the key turn OFF with less upward travel. That can change the feel and rhythm of the complete cycle, but it does not mathematically require a higher or lower RT A value.</p><div class="tuning-decisions"><div><strong>The next press now arrives too early or an extra repeat appears.</strong><span>Raise RT A by 0.05 to 0.10 mm and repeat the same movement chain.</span></div><div><strong>The release is clean, but the next press still arrives too late.</strong><span>Lower RT A by 0.05 mm and repeat the same movement-and-aim test.</span></div></div><p class="callout"><strong>Leave RT A unchanged when the complete cycle is already clean.</strong> In my recorded pass, lowering RT D to 0.40 mm did not make the next press early. The next dash was still late under aim, so RT A moved from 0.60 mm toward 0.35 mm.</p></article>
-        <article class="panel stack-card"><div class="card-title-row"><h3>Recheck RT D if the RT A adjustment changes the rhythm again.</h3><a class="detail-button remember-position" href="research-notebook.html#stage-rtd-retest">Read why I retested release →</a></div><ul class="brief-list"><li>My first RT D pass stopped at 0.40 mm when the standing return became cleaner.</li><li>After RT A changed the movement-and-aim rhythm, the release problem appeared again.</li><li>I returned to RT D because the release symptom repeated, not because the RT D number was larger than RT A.</li><li>After actuation later changed to 1.20 mm, I restored RT A to 0.60 mm and RT D to 0.55 mm and rebuilt the cycle instead of carrying the older values forward.</li><li>The new-baseline training pass reached 0.80 mm RT A and 0.30 mm RT D. Clan War and TDM later reached 0.35 mm RT A and 0.15 mm RT D.</li></ul><p class="callout good"><strong>The recheck rule:</strong> RT A and RT D stay independent, but changing one can expose a repeated problem in the other part of the movement cycle.</p></article>
-        <article class="panel stack-card"><h3>Match the repeated release problem to RT D.</h3><div class="tuning-decisions"><div><strong>The first tap is still held when the second press begins.</strong><span>Lower RT D one small step so the release needs less lift, then repeat the same move.</span></div><div><strong>A held direction releases from tiny finger movement.</strong><span>Raise RT D one small step so natural pressure changes do not end the held input.</span></div></div><p class="callout"><strong>These are opposite symptoms.</strong> Lower RT D only when release requires too much lift. Raise RT D when release happens too easily.</p></article>
-        <article class="panel stack-card"><h3>What to watch while tuning RT D and rechecking the cycle.</h3><div class="grid-2"><div><h4>Watch for</h4><ul class="brief-list"><li>The standing late-dash return becomes silent and repeatable.</li><li>The first tap releases before the second press begins.</li><li>The RT A movement chain still continues after the RT D change.</li><li>The complete cycle holds through more than one short set.</li></ul></div><div><h4>Avoid</h4><ul class="brief-list"><li><strong>Do not automatically compensate RT A.</strong> Raise or lower it only when a repeated re-press symptom appears.</li><li>If a direction releases too easily, raise RT D instead of chasing RT A.</li><li>Do not tune around one failed dash.</li><li>Do not change sensitivity until the complete keyboard cycle is ready for validation.</li></ul></div></div></article>
+        <header class="chapter-header"><span class="kicker">Page 06 · Phase 4 · Match play</span><h2 data-i18n="title5">What changes when another team sets the pace?</h2><p data-i18n="intro5">Play full maps. Separate a wrong key from a missed input or a late shot. Save each working setup and change only one value between tests.</p></header>
+        <article class="panel stack-card">
+          <h3>Take the same setup into a full match.</h3>
+          <ol class="steps">
+            <li><strong>Start with a route you know.</strong> In Clan War, choose a lane where you can leave cover, put two shots on a target and get back to safety. Keep a teammate in range to help. If two opponents can see you at once, change the angle before judging your aim.</li>
+            <li><strong>Change the situation.</strong> In Team Deathmatch, repeat from both sides of cover, across open ground and on a ramp or ledge. Pay attention to when your feet touch down. A return that works on flat ground may need different timing on a slope.</li>
+            <li><strong>Let the enemy set the pace.</strong> Walk or take a single shot until a player commits. Start your chain, track through their turn, then exit to cover. If your gun needs a reload, use cover and try again with the weapon ready.</li>
+            <li><strong>Compare full rounds.</strong> Check what happens early and late in more than one match. A short side-to-side Duel can help you isolate a move. A full map adds changes in distance, terrain, positioning and team pressure.</li>
+          </ol>
+        </article>
+        <article class="panel stack-card">
+          <h3>What actually cost you the shot?</h3>
+          <div class="grid-3">
+            <div class="mini-card"><h4>Wrong key or accidental press</h4><p>You hit a neighbor, started moving before you meant to or swapped to the wrong weapon. Check your hand position, bindings and first press before changing repeat travel.</p></div>
+            <div class="mini-card"><h4>Missing input</h4><p>You meant to tap, but saw no dash. Repeat on flat ground with the sword. Check for a missed first press, a held key or a missing second press. A blocked route or a late swap can look similar.</p></div>
+            <div class="mini-card"><h4>Rushed or delayed input</h4><p>Both taps registered but you left cover early or arrived after the shot. Compare the turn with the same move in training. Check the opponent’s pace, your position and when the weapon could fire.</p></div>
+          </div>
+          <p class="callout amber"><strong>Retune between tests.</strong> A repeated late re-press with clean release and short placement is a reason to try 0.10 mm less RT A. Repeated early movement past the target calls for a check in the other direction. If the rhythm gets too fast, recheck RT D in 0.05 mm steps upward. Repeat the ten starts, then play another full match.</p>
+        </article>
+        <article class="panel stack-card" id="server">
+          <h3>Playing on another GunZ server?</h3>
+          <p>Keep a copy of what worked on your last server. Give the new profile its own name. Use the same keyboard, mouse, view and weapon where possible so you can tell what feels different.</p>
+          <ol class="steps">
+            <li><strong>Check your standing aim first.</strong> Confirm your controls and camera. Track one moving player from the same range. If the old sensitivity still works, keep it.</li>
+            <li><strong>Repeat the movement drills.</strong> Check a double tap, a full slash shot, a cut and the return. Use a quiet room if the server has no Training Room. Keep your saved values unless the same part keeps failing.</li>
+            <li><strong>Add aim and match pressure.</strong> Repeat the five-minute drill and ten starts, then play full maps in the closest team mode available. Compare the two profiles only after you’ve given each a fair test.</li>
+          </ol>
+          <p class="callout"><strong>Save the result under that server’s name.</strong> Your switch still travels the same distance. How you see and time a shot can change with the client, match conditions and connection.</p>
+        </article>
+        <article class="panel stack-card" id="log">
+          <h3>Keep a way back.</h3>
+          <p>Copy this into your own notes at the end of each phase. A setup that gets you through the first round still has to work when you’ve been playing for a while.</p>
+          <div class="grid-2">
+            <div class="mini-card"><h4>What I used</h4><p>Date, client, phase, map, weapon, profile name and previous saved profile.</p><p>DPI, sensitivity, vertical ratio, resolution, aspect ratio, FOV, camera and crosshair.</p><p>Switch, total travel, actuation, per-key changes, RT mode, RT A and RT D.</p></div>
+            <div class="mini-card"><h4>What I saw</h4><p>Standing aim, full dash, cut dash, return, shot placement after five minutes and clean starts out of ten.</p><p>What failed in a match, direction, terrain, shot number and whether it repeated.</p><p>One value changed, old and new, what improved, what got worse and which profile I kept.</p></div>
+          </div>
+          <p class="callout good"><strong>Keep the last setup you can repeat.</strong> Save a separate copy before trying a change. If the same move gets worse, reload that copy and confirm it still works. When the shots and movement stay together across matches, you’re done.</p>
+        </article>
+        <div class="hero-actions"><a class="button primary" href="#tester"><span data-i18n="nav6">Cycle tester</span> →</a></div>
       </div>
     </section>
 
-    <section class="chapter tracked-section" id="test" data-page="06" data-title="Validate in GunZ">
+    <section class="chapter tracked-section" id="tester" data-page="07" data-title="Cycle tester">
       <div class="chapter-inner">
-        <header class="chapter-header"><span class="kicker">Page 06 · Training first, then Clan War and TDM</span><h2 data-i18n="testTitle">Validate the complete keyboard cycle in real GunZ.</h2><p data-i18n="testIntro">Begin only after actuation, RT A, and RT D have each passed their controlled test. Training confirms the full movement cycle. Clan War and Team Deathmatch then test whether it still works while you use the map, aim, and react to enemy pace.</p></header>
-        <article class="panel stack-card"><div class="card-title-row"><h3>Pass 1 · Controlled movement</h3><a class="detail-button remember-position" href="research-notebook.html#stage-solo">See my controlled result →</a></div><ol class="steps"><li>Load the saved actuation, RT A, and RT D result.</li><li>Confirm one first press from a fully released key still feels intentional.</li><li>Repeat the familiar movement chain while alone.</li><li>Repeat the standing late-dash return and confirm the release remains clean.</li><li>Run the same short set more than once before treating the result as a pass.</li><li>If one symptom repeats, return only to the setting that controls that part of the cycle.</li></ol></article>
-        <article class="panel stack-card"><div class="card-title-row"><h3>Pass 2 · Clan War or Team Deathmatch</h3><a class="detail-button remember-position" href="research-notebook.html#stage-final-retune">See my real-match result →</a></div><ol class="steps"><li>Take the training result into Clan War or Team Deathmatch.</li><li>Use the map and test movement in more than one direction while controlling your character and aiming.</li><li>React to different players and different enemy pacing.</li><li>Do not retune after one miss.</li><li>If the same input problem repeats, check the setting that controls that part of the key cycle.</li><li>Save the last setting that stays clean under pressure.</li></ol><p class="callout"><strong>Why not Duel as the main test:</strong> most fights on Hall stay mainly left and right. That does not give the same full range of motion or map movement that Clan War and Team Deathmatch require.</p></article>
-        <article class="panel stack-card"><h3>How to decide whether the setting passed.</h3><ul class="brief-list"><li><strong>The move works alone:</strong> the setting passed the controlled movement test.</li><li><strong>The move stays aligned with your aim in Clan War and TDM:</strong> the setting passed the pressure and full-movement test.</li><li><strong>The same failure repeats:</strong> return to the setting that controls that part of the key cycle.</li><li><strong>A different failure appears:</strong> stop changing the current setting and identify the new problem first.</li><li><strong>The result works across sessions:</strong> save it as your next checkpoint.</li></ul></article>
-        <article class="panel stack-card"><div class="card-title-row"><h3>Finish the keyboard tune before reconsidering sensitivity.</h3><a class="detail-button remember-position" href="research-notebook.html#stage-rta">See why I added an enemy →</a></div><ul class="brief-list"><li><strong>Cleaner movement can make your aim feel different.</strong> You may reach the next dash and firing moment more fluently than before.</li><li><strong>Do not change sensitivity while the keyboard is still changing.</strong> That would move two causes at once and make the result harder to understand.</li><li><strong>First confirm the keyboard in real fights.</strong> The movement should remain clean while you aim, shoot, and react to different players.</li><li><strong>Only reconsider sensitivity after repeated movement mistakes are no longer the problem.</strong> You may decide that no sensitivity change is needed.</li></ul></article>
-        <p class="note"><strong>If you doubt a step:</strong> the <a class="remember-position" href="research-notebook.html">Research Notebook</a> shows the observations and corrections that led to this order.</p>
-      </div>
-    </section>
-
-    <section class="chapter tracked-section" id="tester" data-page="07" data-title="Rapid Trigger Cycle Tester">
-      <div class="chapter-inner">
-        <header class="chapter-header"><span class="kicker">Page 07 · Connect the move to the switch</span><h2 data-i18n="testerTitle">Rapid Trigger Cycle Tester</h2><p data-i18n="testerIntro">The tester follows one directional key from the first press, through release, to the second press. Compare a saved starting profile with the current FGunz result, then change one value to see which part of that cycle moves.</p><p class="tester-stage-note"><strong>FreeStyle GunZ evidence only:</strong> Revision 2.7 uses 0.60 mm actuation, 0.15 mm RT A, and 0.25 mm RT D with a Wooting 60HE and Gateron Magnetic Jade switches. Earlier 1.20 mm and 1.00 mm checkpoints remain available as evidence and known bases, not universal presets. Steam GunZ remains untested.</p></header>
+        <header class="chapter-header"><span class="kicker">Page 07 · Practice tool · One directional key</span><h2 data-i18n="title6">Rapid Trigger Cycle Tester</h2><p data-i18n="intro6">Follow a single key from the first tap through release and the next press. The diagram shows key travel. Check the actual dash in game.</p></header>
         <article class="panel tester-launch-panel">
           <div class="tester-launch-copy">
-            <span class="kicker">Dedicated interactive tool</span>
-            <h3>Open the Cycle Tester in a new tab.</h3>
-            <p>The tester needs a full-width workspace for the switch, travel rail, Live Checker, profile notes, and Event History to stay readable together. Opening it separately also keeps your place in this guide.</p>
-            <ul class="brief-list tester-launch-list">
-              <li>Compare the current Clan War / TDM checkpoint with the saved Training Room result and the mechanical-to-Hall-Effect switch models.</li>
-              <li>Enter your own actuation, RT A, RT D, and bottom-out values.</li>
-              <li>Follow each press, release, direction change, and second tap in Event History.</li>
-            </ul>
+            <span class="kicker">FreeStyle GunZ · December 18, 2026</span>
+            <h3>My current Wooting 60HE setup</h3>
+            <p>These are my Training Room settings. I still need to check them in full Clan War and Team Deathmatch games.</p>
+            <dl class="travel-stats">
+              <div><dt>Actuation</dt><dd>0.60 <small>mm</small></dd></div>
+              <div><dt>RT A</dt><dd>1.30 <small>mm</small></dd></div>
+              <div><dt>RT D</dt><dd>0.25 <small>mm</small></dd></div>
+            </dl>
+            <p>Gateron Magnetic Jade with 3.30 mm of travel in this model. Space uses 0.40 mm actuation. Rapid Trigger is on for 61 keys with split sensitivity. Continuous Rapid Trigger is off.</p>
           </div>
-          <div class="tester-launch-action">
-            <a class="button primary tester-launch-button" href="rapid-trigger-cycle-tester.html?v=2.7.1" target="_blank" rel="noopener">Open the Cycle Tester ↗</a>
-            <small>Opens in a new browser tab.</small>
-          </div>
+          <div class="tester-launch-action"><a class="button primary tester-launch-button" href="rapid-trigger-cycle-tester.html?v=2.8.0" target="_blank" rel="noopener" data-i18n="launch">Open the Cycle Tester ↗</a><small>Opens in a new tab.</small></div>
         </article>
+        <article class="panel">
+            <h3>Compare the same tap at two release distances.</h3>
+            <p>Open the separate 1.50 mm actuation example. Follow the first press to the bottom. Lift 0.55 mm and look for the release. Try 0.45 mm instead. Notice what changes and how far you still need to lift before pressing down again.</p>
+            <ul class="tester-launch-list">
+              <li>Step through a single move or run the demonstration. Check which tap appears in the history.</li>
+              <li>Enter your own switch travel and supported settings. Try turning down too early, then give yourself more room.</li>
+              <li>Compare Cherry MX Red and Lekker V2 L60 at the same first press. My Steam GunZ profile is still untested.</li>
+            </ul>
+            <a class="button" href="rapid-trigger-cycle-tester.html?v=2.8.0&amp;mode=practice" target="_blank" rel="noopener">Open the release drill ↗</a>
+        </article>
+          <p class="callout amber"><strong>The tester models key travel.</strong> It can’t read your physical keyboard, judge your aim, detect a weapon swap or confirm what a server received. Repeat the move in the Training Room.</p>
+        <div class="hero-actions"><a class="button primary" href="#troubleshoot"><span data-i18n="nav7">Troubleshooting</span> →</a></div>
       </div>
     </section>
 
     <section class="chapter tracked-section" id="troubleshoot" data-page="08" data-title="Troubleshooting">
       <div class="chapter-inner">
-        <header class="chapter-header"><span class="kicker">Page 08 · Start with what your character did</span><h2 data-i18n="troubleTitle">Start with what keeps going wrong in the move.</h2><p data-i18n="troubleIntro">If the same problem keeps happening, use this table to find the first setting worth checking. Do not retune after one miss.</p></header>
-        <article class="panel stack-card"><div class="table-wrap"><table>
-          <thead><tr><th>What you keep noticing</th><th>Start here</th><th>Why it fits</th></tr></thead>
-          <tbody>
-            <tr><td>The first tap feels too deep or late from a fully released key.</td><td><button class="term-link term-tech" type="button" data-term="actuation">Lower actuation</button></td><td>The first press needs less downward travel. Change it a small step and keep RT D and RT A unchanged.</td></tr>
-            <tr><td>The first tap happens from resting pressure.</td><td><button class="term-link term-tech" type="button" data-term="actuation">Raise actuation</button></td><td>The first press needs more deliberate downward travel before the keyboard recognizes it.</td></tr>
-            <tr><td data-i18n="troubleKnownMove">I know the move, but the second press sometimes does not register and the movement becomes a tumble.</td><td><button class="term-link term-a" type="button" data-term="rta" data-i18n="troubleStartRtd">RT A first</button></td><td data-i18n="troubleKnownMoveWhy">Start by checking whether the re-press needs too much downward travel. If the first tap is still held, move to RT D. Repeat the same movement before changing either value.</td></tr>
-            <tr><td>The first tap is still held when the second press begins.</td><td><button class="term-link term-d" type="button" data-term="rtd">Lower RT D</button></td><td>The release needs less upward travel. Change one small step and repeat the same two-press input.</td></tr>
-            <tr><td>The opening dash is normal, but the late-dash return is not silent.</td><td><button class="term-link term-d" type="button" data-term="rtd">RT D</button></td><td>The first tap of the return may still be held when you begin its second tap. Repeat the test before changing anything.</td></tr>
-            <tr><td>A held direction releases from tiny finger movement.</td><td><button class="term-link term-d" type="button" data-term="rtd">Raise RT D</button></td><td>The release distance is too small for your natural pressure changes. More upward travel helps preserve the held input.</td></tr>
-            <tr><td>The next dash feels late during slash shot, and your expected shot timing falls out of rhythm.</td><td><button class="term-link term-a" type="button" data-term="rta">RT A</button></td><td>RT A controls how far you press again before the keyboard recognizes the next tap.</td></tr>
-            <tr><td>An extra or early repeat appears.</td><td><button class="term-link term-a" type="button" data-term="rta">RT A</button></td><td>The re-press distance may be too small for your finger motion.</td></tr>
-            <tr><td>Movement is clean alone but breaks only under pressure.</td><td><button class="term-link term-guide" type="button" data-term="pvp">CW/TDM validation</button></td><td>The value may work alone but not at the pace of a real fight.</td></tr>
-          </tbody>
-        </table></div><p class="callout warning"><strong>Not every missed shot is a keyboard problem.</strong> Finish the keyboard test first. If the movement is already clean and the miss still repeats, use the Research Notebook to check the rest of the setup.</p></article>
+        <header class="chapter-header"><span class="kicker">Page 08 · Troubleshooting · One change at a time</span><h2 data-i18n="title7">Where did the move break?</h2><p data-i18n="intro7">Repeat the smallest part that failed. Check the first press, release and next tap separately before changing a value.</p></header>
+        <article class="panel">
+          <h3>Match the symptom to a test.</h3>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Common movement problems and checks">
+            <table role="table"><thead role="rowgroup"><tr role="row"><th scope="col">What keeps happening</th><th scope="col">Check first</th><th scope="col">Try this</th></tr></thead>
+            <tbody role="rowgroup">
+              <tr role="row"><th role="rowheader" scope="row">I miss even when I stand still.</th><td role="cell"><a href="#aim">Standing aim</a></td><td role="cell">Check your view and range. Compare where you fire on a left strafe and a right strafe. Keep the keyboard fixed.</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">My first step is early or missing.</th><td role="cell"><button type="button" class="term-link term-tech" data-term="actuation">actuation</button></td><td role="cell">Try a single press with Rapid Trigger off. Check for resting pressure, then a deliberate press from the top.</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">I walk instead of dashing.</th><td role="cell"><button type="button" class="term-link term-guide" data-term="double-press">Double tap</button></td><td role="cell">Take out the sword. Check for two quick presses of the same direction with a release between them.</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">I tumble on the return.</th><td role="cell"><button type="button" class="term-link term-guide" data-term="late">Late dash</button></td><td role="cell">Check that the sword was ready. Try the same route without the shot. If a double tap still fails, check the release.</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">The return is loud or missing.</th><td role="cell"><button type="button" class="term-link term-d" data-term="rtd">RT D</button></td><td role="cell">Compare the full dash with a cut. Look for the actual turn. If the first tap stays on and a little more lift fixes it, try 0.10 mm less RT D.</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">A held direction cuts off.</th><td role="cell"><button type="button" class="term-link term-d" data-term="rtd">RT D</button></td><td role="cell">If it happens on a tiny lift, try 0.05 mm more RT D. Check both the hold and return.</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">The release registers but I run out of key.</th><td role="cell"><button type="button" class="term-link term-guide" data-term="ready">RT A boundary</button></td><td role="cell">Check how far you lifted before turning down. Give the key more room or shorten a re-press that can’t fit.</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">I repeatedly fall short on shot two.</th><td role="cell"><button type="button" class="term-link term-a" data-term="rta">RT A</button></td><td role="cell">Compare with standing aim. If the release is clean and the next tap comes late, test 0.10 mm less RT A. Check the return again.</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">I dash early and go past the shot.</th><td role="cell"><button type="button" class="term-link term-a" data-term="rta">RT A</button></td><td role="cell">If the next press is early, restore the last clean re-press. If holds also drop out, test the release separately.</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">The chain works in training only.</th><td role="cell"><button type="button" class="term-link term-guide" data-term="pvp">Match play</button></td><td role="cell">Recreate the angle, distance and terrain. Compare multiple rounds before changing a setting.</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">The input looks right but the game feels late.</th><td role="cell"><a href="#test">Match conditions</a></td><td role="cell">Check weapon readiness, frame drops, connection and the same move in a quieter room. If the cause is unclear, save a clip and keep your profile.</td></tr>
+            </tbody></table>
+          </div>
+          <p class="callout amber"><strong>If the result is mixed, keep your last working setup.</strong> Repeat the same move with the same gun and target before changing another setting. You can always go back to the saved standing test.</p>
+        </article>
+        <div class="hero-actions"><a class="button primary" href="#glossary"><span data-i18n="nav8">Glossary</span> →</a></div>
       </div>
     </section>
 
     <section class="chapter tracked-section" id="glossary" data-page="09" data-title="Glossary">
       <div class="chapter-inner">
-        <header class="chapter-header"><span class="kicker">Page 09 · Glossary</span><h2 data-i18n="glossaryTitle">What each keyboard term means in GunZ.</h2><p data-i18n="glossaryIntro">Open a term for the plain definition first, followed by the part it changes in your movement.</p></header>
+        <header class="chapter-header"><span class="kicker">Page 09 · Reference · Keyboard and GunZ terms</span><h2 data-i18n="title8">What do these terms mean?</h2><p data-i18n="intro8">Open one term at a time. The second line explains where you’ll notice it in GunZ.</p></header>
         <div class="glossary-columns">
-        <article class="panel glossary-group">
-          <h3>Keyboard terms</h3>
-          <details id="glossary-actuation" open><summary><span class="term-link term-tech">Actuation point</span></summary><div class="definition-body"><p><strong>Definition:</strong> the key depth where the keyboard first recognizes a released key as pressed.</p><p><strong>GunZ connection:</strong> how far you press before the first tap of a directional input is sent.</p></div></details>
-          <details id="glossary-rapid-trigger"><summary><span class="term-link term-tech">Rapid Trigger</span></summary><div class="definition-body"><p><strong>Definition:</strong> the keyboard recognizes a release and a new press from the distance and direction of the key's movement. It does not wait for one fixed reset point.</p><p><strong>GunZ connection:</strong> it can reduce the key travel needed to release the first tap and recognize the second or later repeated tap.</p></div></details>
-          <details id="glossary-rtd"><summary><span class="term-link term-d">RT D · Rapid Trigger Deactivate</span></summary><div class="definition-body"><p><strong>Definition:</strong> the upward distance an active key moves before the keyboard reports it as released. This is the OFF state shown in keyboard software.</p><p><strong>GunZ connection:</strong> how much you lift before the keyboard stops recognizing the first tap as held.</p></div></details>
-          <details id="glossary-rta"><summary><span class="term-link term-a">RT A · Rapid Trigger Activate</span></summary><div class="definition-body"><p><strong>Definition:</strong> the downward distance after key-travel reversal before the keyboard recognizes the next press. This is the next ON state shown in keyboard software.</p><p><strong>GunZ connection:</strong> how much you re-press before the keyboard recognizes the second or later repeated tap.</p></div></details>
-          <details id="glossary-reversal"><summary><span class="term-link term-tech">Key-travel reversal</span></summary><div class="definition-body"><p><strong>Definition:</strong> the point where the physical key stops moving up and starts moving down again.</p><p><strong>GunZ connection:</strong> it begins the re-press that can become the second or later repeated input. It does not mean your character changed direction.</p></div></details>
-          <details id="glossary-split"><summary><span class="term-link term-tech">Split sensitivity</span></summary><div class="definition-body"><p><strong>Definition:</strong> Wooting's option for assigning separate downstroke/Activate and upstroke/Deactivate distances.</p><p><strong>GunZ connection:</strong> RT A and RT D can be tested separately instead of sharing one number.</p></div></details>
-          <details id="glossary-continuous"><summary><span class="term-link term-tech">Continuous Rapid Trigger</span></summary><div class="definition-body"><p><strong>Definition:</strong> a mode that keeps Rapid Trigger active until the key is fully released. Standard Rapid Trigger ends when the key rises above its configured actuation point.</p><p><strong>GunZ connection:</strong> this mode changes how long Rapid Trigger remains active while you release a key. Keep the mode unchanged while comparing values.</p></div></details>
-          <details id="glossary-software"><summary><span class="term-link term-tech">Other keyboard software</span></summary><div class="definition-body"><p><strong>Definition:</strong> another Hall-effect keyboard may use different names for the same upward and downward key controls.</p><p><strong>GunZ connection:</strong> check what the setting does, not only what it is called, before following the RT D or RT A steps.</p></div></details>
-          <details id="glossary-socd"><summary><span class="term-link term-tech">SOCD / Snappy Tappy</span></summary><div class="definition-body"><p><strong>Definition:</strong> a separate feature that decides how opposing directions are resolved.</p><p><strong>GunZ connection:</strong> it can change directional output without changing Rapid Trigger, so record it and keep it fixed during an RT test.</p></div></details>
-          <details id="glossary-travel"><summary><span class="term-link term-tech">Total travel and bottom-out</span></summary><div class="definition-body"><p><strong>Definition:</strong> total travel is the full physical distance from the released top to the deepest position; bottom-out is that deepest position.</p><p><strong>GunZ connection:</strong> it sets the physical space available for the first press, release, key-travel reversal, and second press.</p></div></details>
-        </article>
-        <article class="panel glossary-group">
-          <h3>Guide terms</h3>
-          <details id="glossary-double-press"><summary><span class="term-link term-guide">Directional double press</span></summary><div class="definition-body"><p><strong>Definition used here:</strong> the two presses of the same direction that produce one dash.</p><p><strong>GunZ connection:</strong> this guide focuses on the keyboard recognizing a release between those presses and recognizing the second press in time.</p></div></details>
-          <details id="glossary-baseline"><summary><span class="term-link term-guide">GunZ base</span></summary><div class="definition-body"><p><strong>Definition used here:</strong> a saved, repeatable starting profile that you do not change during comparison.</p></div></details>
-          <details id="glossary-checkpoint"><summary><span class="term-link term-guide">Checkpoint</span></summary><div class="definition-body"><p><strong>Definition used here:</strong> a saved value that passed its current test stage and can be restored if the next change performs worse.</p></div></details>
-          <details id="glossary-dead-dash"><summary><span class="term-link term-guide">Dead dash</span></summary><div class="definition-body"><p><strong>Definition used here:</strong> a dash you expected did not complete.</p><p><strong>GunZ connection:</strong> if it repeats, check whether the keyboard recognized the release between the two taps and then recognized the second tap.</p></div></details>
-          <details id="glossary-ready"><summary><span class="term-link term-guide">RT A-ready boundary</span></summary><div class="definition-body"><p><strong>Definition used in the tester:</strong> the deepest point where there is still enough key travel left to complete the selected RT A distance before the key bottoms out.</p><p><strong>Limit:</strong> it is only a visual guide in this tester. It is not a Wootility setting, an OFF point, or a server timing measurement.</p></div></details>
-          <details id="glossary-training"><summary><span class="term-link term-guide">Training calibration</span></summary><div class="definition-body"><p><strong>Definition used here:</strong> a controlled test of a familiar move before an opponent and pressure are added.</p></div></details>
-          <details id="glossary-pvp"><summary><span class="term-link term-guide">CW/TDM validation</span></summary><div class="definition-body"><p><strong>Definition used here:</strong> testing the training result in Clan War or Team Deathmatch before saving the setting you prefer.</p><p><strong>GunZ connection:</strong> real opponents change your pace, aim, and attention in ways a solo training test cannot.</p></div></details>
-        </article>
+          <article class="panel glossary-group">
+            <h3>Keyboard terms</h3>
+            <details name="definitions" id="glossary-actuation"><summary>Actuation point</summary><div class="definition-body"><p>The depth where a press from rest first registers.</p><p><strong>In GunZ</strong> · It controls when your first movement tap starts.</p></div></details>
+            <details name="definitions" id="glossary-rapid-trigger"><summary>Rapid Trigger</summary><div class="definition-body"><p>A keyboard feature that detects release and re-press from changes in key travel.</p><p><strong>In GunZ</strong> · You can make two taps without lifting back to a fixed reset point each time.</p></div></details>
+            <details name="definitions" id="glossary-rtd"><summary>RT D · Deactivate</summary><div class="definition-body"><p>The upward distance from the deepest point of an active press to release it.</p><p><strong>In GunZ</strong> · If the key stays on, the next tap can’t register as a new press.</p></div></details>
+            <details name="definitions" id="glossary-rta"><summary>RT A · Activate</summary><div class="definition-body"><p>The distance you press down again after lifting and reversing while Rapid Trigger is active.</p><p><strong>In GunZ</strong> · This can change when your next dash starts.</p></div></details>
+            <details name="definitions" id="glossary-reversal"><summary>Key travel reversal</summary><div class="definition-body"><p>The point where the key stops going up and starts going down.</p><p><strong>In GunZ</strong> · You can keep lifting after release. RT A starts at the turn.</p></div></details>
+            <details name="definitions" id="glossary-split"><summary>Split sensitivity</summary><div class="definition-body"><p>Separate controls for pressing again and releasing.</p><p><strong>In GunZ</strong> · You can test the release without moving the re-press setting.</p></div></details>
+            <details name="definitions" id="glossary-continuous"><summary>Continuous Rapid Trigger</summary><div class="definition-body"><p>This mode keeps Rapid Trigger active until full release. Standard mode ends it above the actuation point.</p><p><strong>In GunZ</strong> · Keep the mode fixed when you compare repeated taps.</p></div></details>
+            <details name="definitions" id="glossary-software"><summary>Other keyboard software</summary><div class="definition-body"><p>The labels, available steps and ranges depend on your keyboard.</p><p><strong>In GunZ</strong> · Find the lift and re-press controls before applying the drills. A shared distance changes both.</p></div></details>
+            <details name="definitions" id="glossary-socd"><summary>SOCD and Snappy Tappy</summary><div class="definition-body"><p>These controls handle opposing directions pressed together.</p><p><strong>In GunZ</strong> · Keep them separate from the double-tap test. Leave extra input features off while learning the move.</p></div></details>
+            <details name="definitions" id="glossary-travel"><summary>Total travel and bottom-out</summary><div class="definition-body"><p>Total travel is the distance from the top to the physical stop. Bottom-out is that stop.</p><p><strong>In GunZ</strong> · If you only press halfway down, use the depth you actually reached when checking your release.</p></div></details>
+          </article>
+          <article class="panel glossary-group">
+            <h3>GunZ and practice terms</h3>
+            <details name="definitions" id="glossary-double-press"><summary>Directional double tap</summary><div class="definition-body"><p>Two presses of the same direction with a release between them.</p><p><strong>In GunZ</strong> · A quick pair with a sword can dash. With a gun you can tumble.</p></div></details>
+            <details name="definitions" id="glossary-baseline"><summary>Baseline</summary><div class="definition-body"><p>A saved starting point you can repeat.</p><p><strong>In GunZ</strong> · Keep your standing sensitivity fixed to tell whether movement is changing your shot.</p></div></details>
+            <details name="definitions" id="glossary-checkpoint"><summary>Checkpoint</summary><div class="definition-body"><p>A saved setup that passed a particular drill.</p><p><strong>In GunZ</strong> · Return to it if the next change makes the move worse.</p></div></details>
+            <details name="definitions" id="glossary-dead-dash"><summary>Dead dash</summary><div class="definition-body"><p>A dash you meant to make that never came out.</p><p><strong>In GunZ</strong> · Check the weapon, release and second tap in that order.</p></div></details>
+            <details name="definitions" id="glossary-ready"><summary>RT A boundary</summary><div class="definition-body"><p>The deepest point where a re-press of the selected length still fits before bottom-out.</p><p><strong>In GunZ</strong> · This line in the tester helps you see how much to lift. It doesn’t measure server timing.</p></div></details>
+            <details name="definitions" id="glossary-training"><summary>Training Room</summary><div class="definition-body"><p>A place to repeat a controlled move on your own or with a partner.</p><p><strong>In GunZ</strong> · Keep the same lane and range so you can compare attempts.</p></div></details>
+            <details name="definitions" id="glossary-pvp"><summary>Clan War and TDM</summary><div class="definition-body"><p>CW means Clan War. TDM means Team Deathmatch.</p><p><strong>In GunZ</strong> · Test the same opening shots as opponents, teammates and terrain change your timing.</p></div></details>
+            <details name="definitions" id="glossary-k-style"><summary>K-Style</summary><div class="definition-body"><p>A way of chaining jumps, dashes, sword actions and weapon swaps.</p><p><strong>In GunZ</strong> · Build the slash shot first so you can tell which action breaks a longer chain.</p></div></details>
+            <details name="definitions" id="glossary-late"><summary>Late dash</summary><div class="definition-body"><p>A dash timed near the end of a jump. In this drill you return after the shot.</p><p><strong>In GunZ</strong> · Watch for a clean change of direction before landing. A quiet return is one clue.</p></div></details>
+            <details name="definitions" id="glossary-center"><summary>Center mass</summary><div class="definition-body"><p>The middle of the visible torso.</p><p><strong>In GunZ</strong> · Watch the chest at the instant you fire. Damage alone can’t tell you where you aimed.</p></div></details>
+          </article>
         </div>
+        <div class="hero-actions"><a class="button primary" href="#evidence"><span data-i18n="nav9">Sources & help</span> →</a></div>
       </div>
     </section>
 
-    <section class="chapter tracked-section" id="evidence" data-page="10" data-title="Evidence & help">
+    <section class="chapter tracked-section" id="evidence" data-page="10" data-title="Sources & help">
       <div class="chapter-inner">
-        <header class="chapter-header"><span class="kicker">Page 10 · What supports the GunZ method</span><h2 data-i18n="evidenceTitle">What I can support, and what is still personal.</h2><p data-i18n="evidenceIntro">The sources explain how the keyboard and GunZ input window work. My own tests explain why I changed each value and where I stopped.</p></header>
-        <article class="panel stack-card"><h3>What the sources support</h3><ul class="brief-list"><li>The OpenGunZ client source uses 0.2 seconds, or 200 milliseconds, for the full press, release, press sequence.</li><li>Rapid Trigger follows the direction and distance of the key instead of waiting for one fixed reset point.</li><li>Split sensitivity lets the release distance and the re-press distance use separate values.</li><li>A smaller selected distance requires less physical key travel.</li></ul><h3>What I am not saying</h3><ul class="brief-list"><li>I am not saying that every private server uses the OpenGunZ timing without changes.</li><li>I am not saying that my profile is correct for every player or keyboard.</li><li>A millimeter value is not a fixed number of milliseconds.</li><li>Rapid Trigger still does not replace movement practice or explain every missed input.</li></ul></article>
-        <article class="panel stack-card reference-card">
-          <h3>Keyboard behavior and Rapid Trigger</h3>
-          <p class="reference-note">These sources explain the keyboard feature. My GunZ values came from the testing shown in this project.</p>
+        <header class="chapter-header"><span class="kicker">Page 10 · Sources and help</span><h2 data-i18n="title9">What can you check for yourself?</h2><p data-i18n="intro9">Use the keyboard references to check the controls and the movement videos to see the moves. Check the timing on the server you play.</p></header>
+        <article class="panel reference-card">
+          <h3>Learn the movement.</h3>
+          <p class="reference-note">Start with the beginner video. In the K-Style guide, look for slash shot at 8:25, PPQ at 19:15 and J-tap at 31:44. The code example shows how one client checks directions.</p>
+          <div class="resource-grid">
+            <a class="resource-link" href="https://www.youtube.com/watch?v=OOZllmjE8RM" target="_blank" rel="noopener">GunZ Academy · Beginner's Guide to GunZ: The Duel <span>↗</span></a>
+            <a class="resource-link" href="https://www.youtube.com/watch?v=FxlyAiZUvzY" target="_blank" rel="noopener">GunZ Academy · Comprehensive K-Style Guide <span>↗</span></a>
+            <a class="resource-link" href="https://github.com/TriForceX/OpenGunZ/blob/master/src/Gunz/ZGameInput.cpp#L31-L55" target="_blank" rel="noopener">OpenGunZ source · Direction sequence and 200 ms limit <span>↗</span></a>
+          </div>
+          <h3>Check the keyboard and switch.</h3>
+          <p class="reference-note">Check your exact model before entering travel distances. Wooting lists 3.50 ± 0.20 mm for the Magnetic Jade. The tester uses 3.30 mm as an example. The CHERRY link covers the MX2A Red. The fixed switch example uses nominal travel and leaves the reset point open.</p>
           <div class="resource-grid">
             <a class="resource-link" href="https://help.wooting.io/article/102-how-to-set-up-rapid-trigger" target="_blank" rel="noopener">Wooting · How to Set Up Rapid Trigger <span>↗</span></a>
             <a class="resource-link" href="https://wooting.io/rapid-trigger" target="_blank" rel="noopener">Wooting · Rapid Trigger <span>↗</span></a>
             <a class="resource-link" href="https://wooting.io/wootility/changelogs/5.0.0" target="_blank" rel="noopener">Wooting · Wootility controls and terminology <span>↗</span></a>
             <a class="resource-link" href="https://wooting.io/product/lekker-switch-l60-v2" target="_blank" rel="noopener">Wooting · Lekker V2 L60 specifications <span>↗</span></a>
             <a class="resource-link" href="https://www.cherry.de/en-us/product/mx2a-red" target="_blank" rel="noopener">CHERRY · MX Red specifications <span>↗</span></a>
+            <a class="resource-link" href="https://wooting.io/product/gateron-magnetic-jade-switches" target="_blank" rel="noopener">Wooting · Magnetic Jade travel and tolerance <span>↗</span></a>
             <a class="resource-link" href="https://www.gateron.com/products/gateron-magic-jade-switch" target="_blank" rel="noopener">Gateron · Magnetic Jade specifications <span>↗</span></a>
+          </div>
+          <h3>See other keyboard demonstrations.</h3>
+          <p class="reference-note">These show switch behavior in other settings. My drill order, starting distances and nine-out-of-ten goal come from how I practice in FreeStyle GunZ.</p>
+          <div class="resource-grid">
             <a class="resource-link" href="https://www.youtube.com/watch?v=eZENx1T7OLw" target="_blank" rel="noopener">Wooting · What is Rapid Trigger &amp; Actuation Point? <span>↗</span></a>
             <a class="resource-link" href="https://www.youtube.com/watch?v=BSlKt7m7xXk" target="_blank" rel="noopener">Wooting · Rapid Trigger FPS demonstration <span>↗</span></a>
             <a class="resource-link" href="https://www.youtube.com/watch?v=SsBYdyZPIy8" target="_blank" rel="noopener">Wooting · CS2 settings and profiles <span>↗</span></a>
             <a class="resource-link" href="https://www.youtube.com/watch?v=kb0GxgNho3c" target="_blank" rel="noopener">Optimum · Independent Wooting 60HE v2 review <span>↗</span></a>
           </div>
-          <h3>GunZ movement references</h3>
-          <p class="reference-note">These helped me check the GunZ movement and timing. They do not choose the right Rapid Trigger values for you.</p>
-          <div class="resource-grid">
-            <a class="resource-link" href="https://github.com/TriForceX/OpenGunZ/blob/master/src/Gunz/ZGameInput.cpp#L31-L55" target="_blank" rel="noopener">OpenGunZ source · Direction sequence and 200 ms limit <span>↗</span></a>
-            <a class="resource-link" href="https://www.youtube.com/watch?v=OOZllmjE8RM" target="_blank" rel="noopener">GunZ Academy · Beginner's Guide to GunZ: The Duel <span>↗</span></a>
-            <a class="resource-link" href="https://www.youtube.com/watch?v=FxlyAiZUvzY" target="_blank" rel="noopener">GunZ Academy · Comprehensive K-Style Guide <span>↗</span></a>
-          </div>
-          <h3>My notes and direct help</h3>
-          <div class="resource-grid"><a class="resource-link remember-position" href="research-notebook.html">My Research Notebook <span>→</span></a><a class="resource-link" href="https://discord.gg/tKZ5mjnEpj" target="_blank" rel="noopener">Alpha Discord · Ask me for help <span>↗</span></a></div>
         </article>
-        <aside class="next-callout"><div><span>Continue in the Research Notebook</span><h3>See the full GunZ test history.</h3><p>The Research Notebook shows the standstill test, movement-chain test, enemy-and-aim test, actuation change, and final retune in order.</p></div><a class="button primary remember-position" href="research-notebook.html#method">Open the method timeline</a></aside>
+        <aside class="next-callout">
+          <div><span>Need a second look?</span><h3>Tell me which move breaks.</h3><p>Include your weapon, the direction, which tap fails and the one setting you changed. Say whether it also happens standing still.</p></div>
+          <a class="button primary" href="https://discord.gg/tKZ5mjnEpj" target="_blank" rel="noopener">Ask on Alpha Discord ↗</a>
+        </aside>
       </div>
     </section>
   </main>
 
-  <aside class="term-panel" id="termPanel" role="dialog" aria-labelledby="termPanelTitle" aria-hidden="true"><div class="term-panel-head"><span class="term-panel-label">Guide term</span><button class="term-panel-close" id="termPanelClose" type="button" aria-label="Close definition">×</button></div><h2 id="termPanelTitle"></h2><div id="termPanelBody"></div><a class="term-panel-glossary" id="termPanelLink" href="#glossary">Open the full glossary entry →</a></aside>
+  <aside class="term-panel" id="termPanel" role="dialog" aria-labelledby="termPanelTitle" inert><div class="term-panel-head"><span class="term-panel-label">Guide term</span><button class="term-panel-close" id="termPanelClose" type="button" aria-label="Close definition">×</button></div><h2 id="termPanelTitle"></h2><div id="termPanelBody"></div><a class="term-panel-glossary" id="termPanelLink" href="#glossary">Open the full glossary entry →</a></aside>
 
   <footer class="site-footer"><div class="help-strip"><span>Need help or want to compare a result?</span><a href="https://discord.gg/tKZ5mjnEpj" target="_blank" rel="noopener">Join Alpha on Discord ↗</a></div><span>Rapid Trigger for GunZ · Personal testing method by Hypnatiq</span></footer>
-  <a class="back-to-top" id="backToTop" href="#top" aria-label="Back to top">↑</a>
-  <button class="return-to-reading" id="returnToReading" type="button">← Back to where I was reading</button>
+  <a class="back-to-top" id="backToTop" inert href="#top" aria-label="Back to top">↑</a>
+  <button class="return-to-reading" id="returnToReading" inert type="button">← Back to where I was reading</button>
 
-  <script src="revision-27-translations.js?v=2.7.1"></script>
-  <script src="site.js?v=2.7.1"></script>
+  <script src="translations.js?v=2.8.0"></script>
+  <script src="practice.js?v=2.8.0"></script>
+  <script src="site.js?v=2.8.0"></script>
 </body>
 </html>

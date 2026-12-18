@@ -1,125 +1,20 @@
 # Rapid Trigger for GunZ
 
-I built this GunZ guide, cycle tester, and research notebook to help players test whether
-keyboard travel contributes to missed or inconsistent movement. The method starts from
-movement the player already knows, changes one setting at a time, and keeps earlier
-checkpoints available for rollback.
+When I can track a player standing still but lose them on the second dash, I want to know what changed. I built this guide to help players check their aim, their movement and the travel between key presses one at a time.
 
-## Revision 2.7
+## Revision 2.8
 
-Revision 2.7 records my current FreeStyle GunZ configuration and preserves the prior
-checkpoints as an archive instead of overwriting the testing history. The current Wooting
-60HE profile uses Gateron Magnetic Jade switches with 0.60 mm actuation, 0.15 mm RT A,
-and 0.25 mm RT D.
+1. Stand still and keep shooting at one moving player. Save a sensitivity you can repeat.
+2. Check your first press. Practice a full slash shot and a cut dash without aiming, then tune the release.
+3. Aim through the same movement. Try ten starts from a walk and count how often both opening shots land.
+4. Compare the result across full Clan War and Team Deathmatch games.
 
-All saved settings, checkpoints, and movement results were tested only in FreeStyle GunZ.
-Steam GunZ has not been tested yet. Its Cycle Tester section is a locked placeholder until
-the same controlled movement checks have been recorded there.
+I developed and tested this method in FreeStyle GunZ. You can repeat the same drills on any GunZ server. Save a separate profile for each server, check your view and standing aim, then compare your first two shots under match pressure. My December 18 Training Room profile uses 0.60 mm actuation, 1.30 mm RT A and 0.25 mm RT D. Full-match checks for this profile are still pending. The 1.50 mm first press in the lesson is a separate example.
 
-The Research Notebook now introduces the current keyboard and profile before the detailed
-Wootility records. Direct buttons open the complete current configuration and my
-Archive Vault. The archive records the 1.20 to 1.00 to 0.60 mm actuation progression,
-earlier Rapid Trigger values, prior game settings, and the previous crosshair.
+## Use the guide
 
-## Community purpose and Masangsoft review
+Open [the guide](index.html) or [the Cycle Tester](rapid-trigger-cycle-tester.html) in a current browser. Use [the practice example](rapid-trigger-cycle-tester.html?v=2.8.0&mode=practice) to see why releasing a key can still leave too little room for the next tap.
 
-I built this as a community resource, not a universal preset. The goal is to give new
-and experienced players a controlled way to tune their keyboard around movement they
-already know, then validate the result in Training Room and real matches.
+The guide offers translated navigation, headings and summaries. The detailed drills and tester use English. Practice results stay in the open page. Choose **Show notes** to copy the set before closing it.
 
-On October 10, 2026, I submitted the guide to Masangsoft for consideration as an
-official or licensed community resource. Masangsoft confirmed that the proposal was
-forwarded to the relevant department for internal review.
-
-This is not an approval, license, endorsement, or partnership. The review is still
-pending.
-
-## Current tested checkpoint
-
-- Current FreeStyle GunZ result: 0.60 mm actuation, 0.15 mm RT A, 0.25 mm RT D
-- Prior 1.00 mm checkpoint: 1.00 mm actuation, 0.20 mm RT A, 0.15 mm RT D
-- Preserved Clan War / TDM checkpoint: 1.20 mm actuation, 0.35 mm RT A, 0.15 mm RT D
-
-These are my personal test records. They are not universal presets. The values are
-travel distances in millimeters, not timing measurements.
-
-The guide now states the GunZ input model directly: one dash uses two presses of the
-same direction. Actuation starts the first press, RT D controls the release between
-the presses, and RT A controls how far the key is pressed again before the second or later repeated tap is recognized.
-The copy does not spell out direction-key pairs because GunZ players already know them.
-
-## What changed in the method
-
-1. Preserve a known working profile before changing anything.
-2. Confirm actuation with normal typing and familiar GunZ movement.
-3. Tune RT A for consecutive movement before tuning RT D for the repeated late-dash release.
-4. Recheck RT A after RT D changes and recheck RT D after the rhythm changes.
-5. Validate the whole result in Training Room, Clan War, Team Deathmatch, and longer sessions.
-6. Keep old checkpoints available as rollback points instead of treating every newer value as universally better.
-
-The 1.20 mm result proved the method. The 1.00 mm checkpoint improved consistency but
-could still require more effort during high-level games and longer sessions. The current
-0.60 mm profile keeps the response I wanted while reducing the effort needed near the
-top of the key. The higher 0.25 mm RT D restores more intentional release margin after
-the actuation and RT A changes. These conclusions are personal test results, not a preset.
-
-## Pages and files
-
-- `index.html`: public Rapid Trigger method, tuning order, troubleshooting, evidence,
-  GunZ-first quick routes, and the dedicated Cycle Tester launch point.
-- `research-notebook.html`: the chronological personal method, current FGunz result,
-  seven-stage test timeline, current screenshot record, references, and evidence limits.
-- `hanz-fgunz-settings.html`: the current Revision 2.7 Wooting, FreeStyle GunZ,
-  sensitivity, bind, and crosshair record.
-- `hanz-archive-vault.html`: saved keyboard, Rapid Trigger, game-setting, and crosshair
-  checkpoints retained as rollback evidence.
-- `rapid-trigger-cycle-tester.html`: interactive tester with Training Room,
-  Clan War / TDM, and user-entered profile comparisons. The calculated travel is
-  explained inside each Event History update rather than in a separate math panel.
-  Selecting the custom profile marks every empty required value with a red circular
-  exclamation point; each marker clears after entry. Completed combinations that cannot
-  work display the specific conflicting value and physical boundary over the live diagram.
-- `site.css` and `site.js`: shared visual system and site behavior.
-- `fgunz-crosshair.png`: my current yellow crosshair record.
-- `crosshair2-green.png`: the prior green crosshair retained for the archive.
-- `revision-27-translations.js`: active translation structure carried forward
-  for Revision 2.7. English is the updated source voice; other languages still need
-  fluent review before being called final.
-
-## Evidence and limits
-
-- Manufacturer sources explain Hall-effect and Rapid Trigger control behavior.
-- GunZ application, tuning order, symptom model, and pass conditions come from
-  personal testing.
-- The current Wootility screenshots show the 0.60 mm actuation and 0.15 / 0.25 mm
-  Rapid Trigger result. Earlier screenshot records remain available in the Archive Vault.
-- The RT A explanation defines the issue as a late second or later repeated press
-  disrupting the expected
-  firing moment, crosshair timing, and movement-and-aim rhythm, not reduced character speed.
-- Active reader-facing copy uses movement language instead of specific directional-key labels.
-- Both current Wootility screenshots and the crosshair open in the shared enlarged-image
-  viewer. The viewer and crosshair setting provide a direct image download. Colored
-  definition buttons also close on a second click.
-- A repeated symptom supports which control to test first. It does not prove that one
-  setting caused every missed input.
-- The Research Notebook records my current resolution, FOV, camera distance,
-  mouse DPI, GunZ sensitivity, and crosshair alongside the keyboard checkpoint.
-
-## Repository and public site
-
-This is a static site. The project repository is
-[`hypnatiq/rapid-trigger-for-gunz`](https://github.com/hypnatiq/rapid-trigger-for-gunz),
-and the public site is deployed separately through Netlify at
-[`gunz-rt.netlify.app`](https://gunz-rt.netlify.app/). No framework or build command is required.
-
-The active stylesheet, scripts, translation file, and Cycle Tester links use the
-`v=2.7.1` asset query for the November 11 public-voice update while the visible guide
-revision remains Revision 2.7.
-
-The public guide contains 10 pages. The Research Notebook remains a separate 10-page
-record.
-
-At wide tester widths, the full travel diagram is centered horizontally as one group:
-the travel rail is on the left, Live Checker is in the middle, and the compact readouts,
-cycle controls, and explanation are on the right. At 920 px and below, the controls move
-beneath the rail and checker. At 640 px and below, all three parts stack vertically.
+The site uses static HTML, CSS and JavaScript. There are no runtime dependencies to install. See [deployment](DEPLOYMENT.md), [quality checks](PROJECT_QUALITY.md), [security](SECURITY.md) and [rights](LICENSE.md).

@@ -1,18 +1,7 @@
-# Publication Review Record
+# Public file checks
 
-## Included
+Use the deployment list to build an empty site directory. Check filenames, rendered text, source comments, link destinations, images, scripts, metadata and translated strings. Review the full before-and-after file list.
 
-- Personal testing chronology and settings
-- Public product specifications and source links
-- Original explanatory writing, interface, and tester code
-- Public community link already present in the live guide
+Keep account information, local paths, screenshots, personal test history, development files and generated learning material out of the site. The public keyboard summary identifies the Training Room profile and its limits. Practice input stays in the open tab. The theme and language are the only stored preferences.
 
-## Excluded
-
-- Credentials, tokens, private server addresses, and account data
-- Employer, customer, or internal support information
-- Claims that personal settings are universal or that millimeter values are timing measurements
-
-## Required review before a public update
-
-Run the workspace confidentiality scan, internal-link check, and file manifest comparison. Review every changed line against the current live Revision 2.7 package before each external push.
+Inspect the final ZIP root and compare every extracted file with the reviewed source. Keep backups outside all upload folders.

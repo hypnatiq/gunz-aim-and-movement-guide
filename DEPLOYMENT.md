@@ -1,21 +1,34 @@
-# Deployment Guide
+# Release checks
 
-## GitHub repository
+This is the flat source for [Rapid Trigger for GunZ](https://github.com/hypnatiq/rapid-trigger-for-gunz). The intended site address is [gunz-rt.netlify.app](https://gunz-rt.netlify.app/). These links identify the destinations. Check the actual release at each destination separately.
 
-1. Open [`hypnatiq/rapid-trigger-for-gunz`](https://github.com/hypnatiq/rapid-trigger-for-gunz).
-2. Upload the contents of the GitHub-ready folder to the repository root. This package is intentionally flat and includes `.nojekyll`.
-3. Review the complete commit diff before committing.
-4. Confirm `README.md`, `index.html`, `research-notebook.html`, and `rapid-trigger-cycle-tester.html` are present at the repository root.
-5. Deploy the separate Netlify-ready package when the public site should receive the same update.
+## Preview
 
-## Netlify relationship
+Open index.html directly or run `python -m http.server 8080 --bind 127.0.0.1` inside the clean site folder. A standard local file server does not reproduce Netlify response headers or its error routing. Check the guide, all three tester entry points and the ten-start drill.
 
-The current public site is `https://gunz-rt.netlify.app/`. The Netlify package has deployment-specific files and uses `crosshair2.png`; the GitHub package uses `.nojekyll` and `crosshair2-green.png`. Do not replace one package with the other without comparing those intended differences.
+## Static site files
 
-## Post-deployment validation
+Copy exactly these files to an empty deployment directory. Keep index.html at the root. No build command is required.
 
-- Confirm the displayed release is Revision 2.7.
-- Test navigation, theme control, definitions, image viewer, translations, saved reading position, and cycle tester.
-- Test at desktop, tablet, and phone widths.
-- Confirm no horizontal page overflow except inside intentionally scrollable tables.
-- Confirm the live-site link and all external references open correctly.
+- `404.html`
+- `_headers`
+- `favicon.png`
+- `hero-watermark.png`
+- `index.html`
+- `netlify.toml`
+- `practice.js`
+- `rapid-trigger-cycle-tester.html`
+- `robots.txt`
+- `site.css`
+- `site.js`
+- `sitemap.xml`
+- `social-preview.png`
+- `translations.js`
+
+## Before a release
+
+Compare the complete destination tree with the release list. Remove retired paths from the new revision and review each deletion. Uploading only files with matching names leaves obsolete files in place. The repository also contains the rights, security, deployment, quality and project documents and an empty .nojekyll marker.
+
+Check the script hashes in both header files whenever embedded scripts change. Generate the SHA-256 values from the exact inline script text with line endings normalized to LF. Keep the two response policies in sync.
+
+After an authorized release, record the commit, deployment ID and previous approved recovery target. Confirm HTTPS, the production header values, both canonical URLs, sitemap, a real 404 for unknown paths, and the default, practice and comparison tester modes. Restore only a reviewed release that meets the same privacy checks.
