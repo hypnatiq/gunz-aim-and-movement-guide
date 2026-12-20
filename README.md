@@ -25,7 +25,7 @@ Record the old and new values, which shot missed, which way you were moving and 
 3. Keep tracking as you move. [Start from a walk](https://gunz-guide.netlify.app/#transitions). Check when your dash starts and where your first two shots land.
 4. Compare the result across [full Clan War and Team Deathmatch games](https://gunz-guide.netlify.app/#test).
 
-Save a separate profile for each server, check your view and standing aim, then compare your first two shots under match pressure. [My current settings](https://gunz-guide.netlify.app/#my-setup) are 0.60 mm actuation, 0.30 mm RT A and 0.20 mm RT D. I lowered RT D from 0.25 mm after my FreeStyle GunZ Clan War test. The earlier Training Room profile uses 1.30 mm RT A and 0.25 mm RT D with the same actuation. I haven’t confirmed these settings in Team Deathmatch or on Steam GunZ. The 1.50 mm first press in the lesson is a separate example.
+Save a separate profile for each server, check your view and standing aim, then compare your first two shots under match pressure. [My current settings](https://gunz-guide.netlify.app/#my-setup) are 0.60 mm actuation, 0.30 mm RT A and 0.20 mm RT D. I confirmed 0.30 mm RT A and 0.25 mm RT D in FreeStyle GunZ Clan War. I’ve since lowered RT D to 0.20 mm and still need to check that change in a match. The earlier Training Room profile uses 1.30 mm RT A and 0.25 mm RT D with the same actuation. I haven’t confirmed these settings in Team Deathmatch or on Steam GunZ. The 1.50 mm first press in the lesson is a separate example.
 
 ## Use the guide
 
