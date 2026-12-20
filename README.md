@@ -1,6 +1,6 @@
 # GunZ Aim and Movement Guide
 
-I created [this community guide](https://gunz-guide.netlify.app/) to help GunZ players identify when they aim short of a player or past them and decide what to practice next. I developed the drills in FreeStyle GunZ. You can start with the first exercise even if you’ve never changed a keyboard setting.
+I created [this community guide](https://gunz-guide.netlify.app/) to help GunZ players figure out why shots miss when they start moving. I recorded 14 videos to show where to look, how to test one change at a time and what to practice next. I developed the drills in FreeStyle GunZ. You can start with the first exercise even if you’ve never changed a keyboard setting.
 
 ## How I turned a missed shot into a lesson
 
