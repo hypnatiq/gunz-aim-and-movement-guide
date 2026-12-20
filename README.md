@@ -1,16 +1,16 @@
 # GunZ Aim and Movement Guide
 
-I created [this community guide](https://gunz-guide.netlify.app/) to help GunZ players figure out why they miss a shot and decide what to practice next. I developed the drills in FreeStyle GunZ. You can start with the first exercise even if you’ve never changed a keyboard setting.
+I created [this community guide](https://gunz-guide.netlify.app/) to help GunZ players identify when they aim short of a player or past them and decide what to practice next. I developed the drills in FreeStyle GunZ. You can start with the first exercise even if you’ve never changed a keyboard setting.
 
 ## How I turned a missed shot into a lesson
 
-**What I noticed.** I could follow a player until they changed direction. Sometimes I landed the first shot after the turn and lost them on the second.
+**What I noticed.** I could land shots while standing still or walking. When I dashed, I’d sometimes undershoot or overshoot my target. My crosshair would stop short of the other player or move past them.
 
-**What I wanted to test.** Was I losing track of the player during the weapon switch, or did it happen when I started moving?
+**What I wanted to test.** Could I keep my crosshair on the player while walking, then repeat the same shots while dashing?
 
-**What I tried.** I stood still and fired each shotgun as soon as it was ready. Taking my own movement out of the exercise made it easier to see where I was aiming as the other player turned. That gave me a starting point for comparison.
+**What I tried.** I stood still and fired each shotgun as soon as it was ready. Taking my own movement out of the exercise made it easier to see where I was aiming as the other player changed direction. That gave me a starting point for comparison.
 
-**How I teach it.** Follow one player without firing. Add the first shot, then the weapon switch and the second shot. Repeat the sequence while walking, then dashing. If you lose the player, go back one step. Can you repeat the same turn in both directions and keep the second shot on target?
+**How I teach it.** Follow one player without firing. Add the first shot, then the weapon switch and the second shot. Repeat the sequence while walking, then dashing. If you lose the player, go back one step. Can you dash left and right and keep the second shot on target?
 
 ## How to check whether a change helped
 
