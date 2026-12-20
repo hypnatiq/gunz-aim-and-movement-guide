@@ -1,12 +1,22 @@
 # GunZ Aim and Movement Guide
 
-I built [this guide](https://gunz-guide.netlify.app/) after I noticed I could track a player in GunZ and still miss the next shot as soon as I dashed. I wanted to figure out when I lost the target and give other players a way to spot it for themselves.
+I created [this community guide](https://gunz-guide.netlify.app/) to help GunZ players figure out why they miss a shot and decide what to practice next. I developed the drills in FreeStyle GunZ. You can start with the first exercise even if you’ve never changed a keyboard setting.
 
-## How I coach a missed shot
+## How I turned a missed shot into a lesson
 
-I ask the player to stand still, follow one opponent and fire twice while switching shotguns. Where did the second shot land? If they lose the target during the switch, we practice that part first. If both shots stay on target, we repeat the drill while walking, then add a dash.
+**What I noticed.** I could follow a player until they changed direction. Sometimes I landed the first shot after the turn and lost them on the second.
 
-That gives us a specific moment to work on. For players using Hall Effect keyboards, I also show how to test Rapid Trigger one setting at a time. I developed these drills in FreeStyle GunZ.
+**What I wanted to test.** Was I losing track of the player during the weapon switch, or did it happen when I started moving?
+
+**What I tried.** I stood still and fired each shotgun as soon as it was ready. Taking my own movement out of the exercise made it easier to see where I was aiming as the other player turned. That gave me a starting point for comparison.
+
+**How I teach it.** Follow one player without firing. Add the first shot, then the weapon switch and the second shot. Repeat the sequence while walking, then dashing. If you lose the player, go back one step. Can you repeat the same turn in both directions and keep the second shot on target?
+
+## How to check whether a change helped
+
+Save your original settings. Pick one change and write down what you expect it to improve. For example, if you shorten the distance a key has to travel before it registers again, can you start a dash more consistently without triggering an extra input?
+
+Record the old and new values, which shot missed, which way you were moving and whether the same thing happened in a full match. If the first shot improves but you lose the target on the second, restore the previous setting and repeat the comparison. My settings below are examples from my own testing.
 
 ## What to practice first
 
