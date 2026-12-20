@@ -29,7 +29,9 @@ Save a separate profile for each server, check your view and standing aim, then 
 
 ## Use the guide
 
-Open [the guide](https://gunz-guide.netlify.app/) or [the Cycle Tester](https://gunz-guide.netlify.app/rapid-trigger-cycle-tester.html) in a current browser. I start with a longer second press to keep the lift and press familiar. Choose [Training Room](https://gunz-guide.netlify.app/rapid-trigger-cycle-tester.html?v=2.9.9&mode=room), Clan War or [Try your profile](https://gunz-guide.netlify.app/rapid-trigger-cycle-tester.html?v=2.9.9&mode=custom). The tester starts with Clan War. Page 7 shows how to enter the example from Page 3 and change only RT D.
+The [live guide](https://gunz-guide.netlify.app/) includes 14 lesson videos. Watch the player change direction, then replay the clip and follow the crosshair. Try the same movement yourself and compare the first two shots.
+
+Open [the guide](https://gunz-guide.netlify.app/) or [the Cycle Tester](https://gunz-guide.netlify.app/rapid-trigger-cycle-tester.html) in a current browser. I start with a longer second press to keep the lift and press familiar. Choose [Training Room](https://gunz-guide.netlify.app/rapid-trigger-cycle-tester.html?mode=room), Clan War or [Try your profile](https://gunz-guide.netlify.app/rapid-trigger-cycle-tester.html?mode=custom). The tester starts with Clan War. Page 7 shows how to enter the example from Page 3 and change only RT D.
 
 The guide offers translated navigation, headings and summaries. The detailed drills and tester use English. Open [Troubleshooting](https://gunz-guide.netlify.app/#troubleshoot) to find a check for a specific problem. Select a colored term for its definition or an underlined lesson phrase for a short preview. Choose **Visit** to read the full steps. **Return to where I was reading** takes you back one visit at a time.
 
