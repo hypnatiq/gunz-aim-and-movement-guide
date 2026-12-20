@@ -1,6 +1,6 @@
 # Release checks
 
-This is the flat source for [GunZ Aim and Movement Guide](https://github.com/hypnatiq/rapid-trigger-for-gunz). The intended site address is [gunz-guide.netlify.app](https://gunz-guide.netlify.app/). These links identify the destinations. Check the actual release at each destination separately.
+This is the flat source for [GunZ Aim and Movement Guide](https://github.com/hypnatiq/gunz-aim-and-movement-guide). The intended site address is [gunz-guide.netlify.app](https://gunz-guide.netlify.app/). These links identify the destinations. Check the actual release at each destination separately.
 
 ## Preview
 
