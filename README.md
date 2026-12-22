@@ -2,6 +2,8 @@
 
 I created [this community guide](https://gunz-guide.netlify.app/) to help new and veteran GunZ players learn how to use Hall Effect keyboards. These keyboards let you adjust how far you press a key before it registers and how much you release it before you can press it again.
 
+You can hold your crosshair on a target while standing still and lose it as soon as you start moving. If a movement key registers or resets sooner or later than you expect, your character may stop short or move too far. That can leave your crosshair off target when you fire. I teach players to compare standing aim, walking and dashing before deciding whether to adjust the keyboard.
+
 I learned how those settings affected my movement by changing one at a time and comparing the results in practice and in full matches. I wrote step-by-step lessons, recorded 14 videos and built a [Rapid Trigger Cycle Tester](https://gunz-guide.netlify.app/rapid-trigger-cycle-tester.html) so players can check their own settings.
 
 If you’re new to GunZ, start with a single keypress and the standing aim drill. If you’ve played for years, keep your usual settings as a starting point and compare the same movement with Rapid Trigger off and on.
