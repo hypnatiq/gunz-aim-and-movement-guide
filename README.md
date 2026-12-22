@@ -1,6 +1,6 @@
 # GunZ Aim and Movement Guide
 
-I created [this community guide](https://gunz-guide.netlify.app/) to help GunZ players figure out why shots miss when they start moving. I recorded 14 videos to show where to look, how to test one change at a time and what to practice next. I developed the drills in FreeStyle GunZ. You can start with the first exercise even if you’ve never changed a keyboard setting.
+I made [this community guide](https://gunz-guide.netlify.app/) for players who can land shots while standing still or walking but miss when they dash. I ran into the same problem in FreeStyle GunZ. I recorded 14 videos so you can follow along, compare your shots and decide what to practice next. You can try the first drill without changing any keyboard settings.
 
 ## How I turned a missed shot into a lesson
 
