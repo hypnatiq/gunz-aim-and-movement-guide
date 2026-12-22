@@ -1,10 +1,14 @@
 # GunZ Aim and Movement Guide
 
-I could land shots while standing still or walking in GunZ, but when I dashed, I sometimes aimed short of the other player or went right past them. I turned that problem into [a community guide with 14 videos](https://gunz-guide.netlify.app/).
+I created [this community guide](https://gunz-guide.netlify.app/) to help new and veteran GunZ players learn how to use Hall Effect keyboards. These keyboards let you adjust how far you press a key before it registers and how much you release it before you can press it again.
 
-I developed the drills in FreeStyle GunZ. Try tracking one player without firing. Add a shot, then a weapon switch. If you lose the target, go back one step. That’s how I teach players to find the part of the sequence they need to practice.
+I learned how those settings affected my movement by changing one at a time and comparing the results in practice and in full matches. I wrote step-by-step lessons, recorded 14 videos and built a [Rapid Trigger Cycle Tester](https://gunz-guide.netlify.app/rapid-trigger-cycle-tester.html) so players can check their own settings.
+
+If you’re new to GunZ, start with a single keypress and the standing aim drill. If you’ve played for years, keep your usual settings as a starting point and compare the same movement with Rapid Trigger off and on.
 
 ## How I turned a missed shot into a lesson
+
+**What I noticed.** I could land shots while standing still or walking. When I dashed, my crosshair sometimes stopped short of the other player or moved past them.
 
 **What I wanted to test.** Could I keep my crosshair on the player while walking, then repeat the same shots while dashing?
 
