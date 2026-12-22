@@ -1,10 +1,10 @@
 # GunZ Aim and Movement Guide
 
-I made [this community guide](https://gunz-guide.netlify.app/) for players who can land shots while standing still or walking but miss when they dash. I ran into the same problem in FreeStyle GunZ. I recorded 14 videos so you can follow along, compare your shots and decide what to practice next. You can try the first drill without changing any keyboard settings.
+I could land shots while standing still or walking in GunZ, but when I dashed, I sometimes aimed short of the other player or went right past them. I turned that problem into [a community guide with 14 videos](https://gunz-guide.netlify.app/).
+
+I developed the drills in FreeStyle GunZ. Try tracking one player without firing. Add a shot, then a weapon switch. If you lose the target, go back one step. That’s how I teach players to find the part of the sequence they need to practice.
 
 ## How I turned a missed shot into a lesson
-
-**What I noticed.** I could land shots while standing still or walking. When I dashed, I’d sometimes undershoot or overshoot my target. My crosshair would stop short of the other player or move past them.
 
 **What I wanted to test.** Could I keep my crosshair on the player while walking, then repeat the same shots while dashing?
 
